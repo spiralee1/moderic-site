@@ -35,6 +35,7 @@ const existe = p => fs.existsSync(path.join(SITE, p.replace(/^\.\//, '')));
 const css = lire('assets/css/site.css');
 const js = lire('assets/js/site.js');
 const config = lire('assets/js/telechargements.js');
+const versions = lire('assets/js/versions.js');
 
 ok('le site contient des pages HTML (' + pages.length + ')', pages.length >= 6, pages.join(', '));
 
