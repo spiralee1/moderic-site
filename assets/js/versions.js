@@ -46,12 +46,14 @@ window.PHARMACAISSE_VERSIONS = {
   android: [
     {
       version: '4.0.10',
-      date: '',
-      taille: '',
-      sha256: '',
+      date: '2026-12-03',
+      taille: '61,8 Mo',
+      sha256: '7fff442aab941ddf2cab754f384238a6e88d7c74308e8e62634b3cc937f2b4e6',
       note: 'La version courante.',
-      url: '',
-      attendu: 'La taille et le lien de ce fichier seront publiés ici dès sa mise en ligne.'
+      /* adresse stable : le dépôt publie une copie toujours à jour sous ce nom.
+         Elle suit la dernière Release publiée, donc rien à changer à la prochaine
+         version — mais on met quand même `version`, `taille` et `sha256` à jour. */
+      url: 'https://github.com/kisalu-service/pharmacaisse-telechargements/releases/latest/download/PharmaCaisse-POS-Android.apk'
     },
     {
       version: '4.0.5',

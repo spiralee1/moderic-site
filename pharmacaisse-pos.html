@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PharmaCaisse POS — la caisse des pharmacies · Windows &amp; Android · Montherik Software</title>
-<meta name="description" content="PharmaCaisse POS est la caisse des pharmacies : on bipe la boîte, le médicament est reconnu, la monnaie se calcule en francs et en dollars, le stock se déduit et le ticket sort. Même logiciel sous Windows et sous Android — conçu pour la RDC, à l'aise hors connexion.">
+<meta name="description" content="PharmaCaisse POS est la caisse des pharmacies : on bipe la boîte, le médicament est reconnu, la monnaie se calcule dans la devise de la vente, le stock se déduit et le ticket sort. Même logiciel sous Windows et sous Android — conçu pour la RDC, à l'aise hors connexion.">
 <link rel="canonical" href="https://spiralee1.github.io/moderic-site/pharmacaisse-pos.html">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Montherik Software">
 <meta property="og:locale" content="fr_CD">
 <meta property="og:title" content="PharmaCaisse POS — la caisse des pharmacies · Windows &amp; Android · Montherik Software">
-<meta property="og:description" content="On bipe la boîte, la caisse fait le reste : le médicament reconnu, la monnaie en francs et en dollars, le stock déduit, le ticket qui sort. Le même logiciel sous Windows et sous Android.">
+<meta property="og:description" content="On bipe la boîte, la caisse fait le reste : le médicament reconnu, la monnaie rendue dans la devise de la vente, le stock déduit, le ticket qui sort. Le même logiciel sous Windows et sous Android.">
 <meta property="og:image" content="https://spiralee1.github.io/moderic-site/assets/medias/maquette-pharmacaisse.jpg">
 <meta property="og:url" content="https://spiralee1.github.io/moderic-site/pharmacaisse-pos.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,10 +27,10 @@
   "alternateName": "La caisse des pharmacies",
   "applicationCategory": "PointOfSaleApplication",
   "operatingSystem": "Windows, Android",
-  "description": "Caisse (point de vente) pour pharmacies : encaissement à la douchette, monnaie rendue en francs congolais et en dollars, stock déduit à chaque vente, dates de péremption bloquantes, crédits patients, fidélité par numéro de téléphone, reçus thermiques ou PDF, archives annuelles. Fonctionne hors ligne ; les versions Windows et Android ont les mêmes fonctions.",
+  "description": "Caisse (point de vente) pour pharmacies : encaissement à la douchette, monnaie rendue dans la devise de la vente (17 devises gérées, taux saisis par l'officine), stock déduit à chaque vente, dates de péremption bloquantes, crédits patients, fidélité par numéro de téléphone, reçus thermiques ou PDF, archives annuelles. Fonctionne hors ligne ; les versions Windows et Android ont les mêmes fonctions.",
   "screenshot": "https://spiralee1.github.io/moderic-site/assets/medias/maquette-pharmacaisse.jpg",
   "publisher": { "@type": "Organization", "name": "Montherik Software" },
-  "featureList": ["Encaissement par douchette USB", "Monnaie rendue en FC et USD", "Stock déduit à l'encaissement", "Lots et dates de péremption", "Crédits et avances patients", "Fidélité par numéro de téléphone", "Reçu thermique 58/80 mm ou PDF", "Archives et réimpression des tickets", "Bibliothèque de 8 167 médicaments"]
+  "featureList": ["Encaissement par douchette USB", "Monnaie rendue dans la devise de la vente (17 devises)", "Stock déduit à l'encaissement", "Lots et dates de péremption", "Crédits et avances patients", "Fidélité par numéro de téléphone", "Reçu thermique 58/80 mm ou PDF", "Archives et réimpression des tickets", "Bibliothèque de 8 167 médicaments"]
 }
 </script>
 </head>
@@ -77,12 +77,12 @@
         <h1 class="produit-nom" data-ligne>PharmaCaisse <i>POS</i></h1>
         <p class="produit-accroche" data-monter data-rang="1">
           <strong>La caisse des pharmacies.</strong> La boîte passe devant la douchette, le médicament
-          est reconnu, la monnaie s'affiche en francs <b>et</b> en dollars, le stock baisse et le
+          est reconnu, la monnaie s'affiche dans la devise de la vente, le stock baisse et le
           ticket sort — pendant que la file avance. Le même logiciel, à l'identique, sous
           <b>Windows</b> et sous <b>Android</b>.
         </p>
         <div class="produit-puces" data-monter data-rang="2">
-          <span>Windows &amp; Android</span><span>Douchette USB</span><span>Hors ligne</span><span>Billets et pièces</span><span>Reçu 58 / 80 mm</span>
+          <span>Windows &amp; Android</span><span>Douchette USB</span><span>17 devises</span><span>Hors ligne</span><span>Billets et pièces</span><span>Reçu 58 / 80 mm</span>
         </div>
         <div class="produit-actions" data-monter data-rang="2">
           <a class="bouton bouton--plein" href="telecharger.html#choisir">Télécharger PharmaCaisse POS <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 11L12 15.5 16.5 11M5 19h14"/></svg></a>
@@ -125,7 +125,7 @@
         <h2>Ce qui coûte du temps, chaque jour</h2>
         <ul class="liste-cout">
           <li>Chercher un médicament dans un cahier, ou dans la mémoire de celui qui est là.</li>
-          <li>Rendre la monnaie à la main, en francs et en dollars, à la fin de chaque vente.</li>
+          <li>Rendre la monnaie à la main, entre plusieurs devises, à la fin de chaque vente.</li>
           <li>Découvrir qu'une boîte est périmée <b>après</b> l'avoir vendue.</li>
           <li>Recompter le stock le soir, et ne jamais tomber juste.</li>
           <li>Oublier qui a pris à crédit, et sur quel carnet.</li>
@@ -176,10 +176,10 @@
       </div>
       <div class="geste" data-monter data-rang="2"><span class="geste__n" aria-hidden="true">·</span>
         <h3>L'argent remis, la monnaie rendue</h3>
-        <p>Montant libre, ou touches 10 000 / 20 000 / 50 000. La monnaie s'affiche en francs
-        congolais <b>et</b> en dollars ; sous Windows, elle est même décomposée en billets et en
-        pièces, pour la rendre sans réfléchir.</p>
-        <div class="geste__note">FC et USD · billets et pièces</div>
+        <p>Montant libre, ou touches 10 000 / 20 000 / 50 000. La monnaie s'affiche dans la devise
+        de la vente, au taux du jour ; sous Windows, elle est même décomposée en billets et en pièces,
+        pour la rendre sans réfléchir.</p>
+        <div class="geste__note">devise de la vente · billets et pièces</div>
       </div>
       <div class="geste" data-monter data-rang="3"><span class="geste__n" aria-hidden="true">·</span>
         <h3>Le stock baisse, le reçu sort</h3>
@@ -812,7 +812,7 @@
         atelier de Kinshasa : nous concevons nos logiciels, nous les tenons, et nous répondons au
         téléphone quand quelque chose ne va pas.</p>
         <p>PharmaCaisse POS n'est pas né dans un bureau. Il vient d'un comptoir : la file qui avance,
-        l'argent en francs et en dollars dans la même main, les coupures de courant, une connexion qui
+        l'argent en plusieurs devises dans la même main, les coupures, une connexion qui
         ne tient pas. Chaque fonction du logiciel répond à une de ces réalités — c'est aussi pour cela
         qu'il travaille <b>sans internet</b>, et qu'il ne demande rien à un serveur qui pourrait
         manquer.</p>
