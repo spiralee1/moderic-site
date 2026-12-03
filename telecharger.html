@@ -105,21 +105,28 @@
       <h2 class="tele-choix__titre" data-monter>Sur quelle plateforme ?
         <small>Android ou Windows — les deux font la même chose, et ne s'installent pas ensemble.</small>
       </h2>
+      <p class="tele-choix__invite" data-monter data-rang="1">
+        Touchez la plateforme qui vous concerne&nbsp;: le fichier apparaît juste en dessous, prêt à
+        être enregistré.
+      </p>
 
       <div class="tele-portes" data-monter data-rang="1">
         <button class="tele-porte" type="button" data-porte="android">
+          <span class="tele-porte__but"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Télécharger</span>
           <span class="tele-porte__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span>
           <span class="tele-porte__nom">Android</span>
           <span class="tele-porte__dit">La caisse dans la poche : la caméra du téléphone sert de douchette, l'imprimante thermique passe en Bluetooth.</span>
           <span class="tele-porte__pied" data-porte-pied="android">Android 8 et plus · Sans connexion</span>
+          <span class="tele-porte__go" data-porte-go="android" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Prendre le fichier · APK</span>
         </button>
 
         <button class="tele-porte" type="button" data-porte="windows" aria-disabled="true">
           <span class="tele-porte__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+          <span class="tele-porte__but" data-porte-but="windows">Indisponible</span>
           <span class="tele-porte__nom">Windows</span>
-          <span class="tele-porte__coin" data-porte-coin="windows" hidden>Indisponible</span>
           <span class="tele-porte__dit">Le poste du comptoir : douchette USB, imprimante 58 / 80 mm, panier et encaissement côte à côte.</span>
           <span class="tele-porte__pied tele-porte__pied--attente" data-porte-pied="windows">Indisponible pour le moment</span>
+          <span class="tele-porte__go tele-porte__go--attente" data-porte-go="windows">Bientôt disponible</span>
         </button>
       </div>
     </div>

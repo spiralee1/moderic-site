@@ -1249,6 +1249,54 @@ h2.phare__dit { margin:0 }
 .tele-porte__coin { position:absolute; top:14px; right:16px; font-size:10px; letter-spacing:.14em;
   text-transform:uppercase; color:var(--azur-700) }
 
+/* ══════════════════════════════════════════════════════════════════════════
+   LES DEUX PORTES DE TÉLÉCHARGEMENT — un repère visuel, pas seulement du texte
+   ──────────────────────────────────────────────────────────────────────────
+   Le visiteur arrivait ici sans comprendre que ces deux tuiles SONT le
+   téléchargement. Chaque plateforme porte donc maintenant :
+     · un bandeau « Télécharger » dans son coin ;
+     · un bouton plein, large, avec la flèche de téléchargement ;
+     · le format du fichier (APK) ;
+   La tuile Windows, indisponible, n'affiche aucun bouton : elle ne promet rien.
+
+   TOUT EST POSÉ EN ABSOLU : la mise en page des tuiles ne bouge pas, aucun
+   texte existant n'est déplacé, et la page reste lisible si le JavaScript ne
+   s'exécute pas (le bouton est dans le HTML, pas construit par le script).
+   ══════════════════════════════════════════════════════════════════════════ */
+.tele-porte { padding-top:clamp(52px,3.4vw,60px) }
+
+/* le bandeau du coin : dit ce que fait la tuile */
+.tele-porte__but {
+  position:absolute; top:14px; right:16px;
+  display:inline-flex; align-items:center; gap:7px;
+  padding:6px 12px; border-radius:999px;
+  background:rgba(63,160,216,.12); color:var(--azur-700);
+  font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; font-weight:600;
+}
+.tele-porte__but svg { width:13px; height:13px }
+.tele-porte[aria-disabled="true"] .tele-porte__but { background:rgba(134,152,166,.12); color:var(--texte-pale) }
+
+/* le bouton de téléchargement, en bas de la tuile */
+.tele-porte__go {
+  margin-top:14px;
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  width:100%; padding:14px 18px; border-radius:13px;
+  background:var(--azur); color:#fff;
+  font-family:var(--lecture); font-size:15px; font-weight:600; letter-spacing:.01em;
+  box-shadow:0 18px 34px -16px rgba(31,127,180,.6);
+  transition:background .35s var(--sortie), box-shadow .35s var(--sortie), transform .35s var(--sortie);
+}
+.tele-porte__go svg { width:18px; height:18px; flex:none }
+.tele-porte:hover .tele-porte__go, .tele-porte:focus-visible .tele-porte__go {
+  background:var(--azur-600); box-shadow:0 24px 44px -18px rgba(31,127,180,.7) }
+.tele-choix__invite { margin:10px 0 16px; font-size:14.2px; line-height:1.6; color:var(--texte-doux); max-width:64ch }
+.tele-porte__go--attente {
+  background:var(--azur-50); color:var(--texte-pale);
+  box-shadow:none; cursor:not-allowed; justify-content:center }
+.tele-porte[aria-disabled="true"]:hover .tele-choix__invite { margin:10px 0 16px; font-size:14.2px; line-height:1.6; color:var(--texte-doux); max-width:64ch }
+.tele-porte__go--attente { background:var(--azur-50) }
+
+
 /* — l'étape 2 : la version choisie, avec les autres derrière — */
 .tele-etape { display:none }
 .tele-etape.actif { display:block }

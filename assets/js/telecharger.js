@@ -55,6 +55,9 @@
     return versionsDe(plateforme).some(function (v) { return v.prete; });
   }
 
+  var ICONE_TEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>';
+
   /* — les éléments de la page — */
   var zoneFichiers = $('[data-fichiers]');
   var etape = $('#fichier');
@@ -69,6 +72,8 @@
       if (!porte) return;
       var pied = $('[data-porte-pied="' + p + '"]');
       var coin = $('[data-porte-coin="' + p + '"]');
+      var bouton = $('[data-porte-go="' + p + '"]');
+      var etiquette = porte.querySelector('.tele-porte__but');
       var l = versionsAffichees(p);
       var dispo = estPrete(p);
       if (dispo) {
@@ -76,10 +81,22 @@
         var v0 = l.filter(function (v) { return v.prete; })[0] || l[0];
         if (pied) { pied.className = 'tele-porte__pied'; pied.textContent = 'V' + v0.version + (v0.taille ? ' · ' + v0.taille : ''); }
         if (coin) coin.hidden = true;
+        /* le bouton de la tuile annonce la version ET le format du fichier */
+        if (bouton) {
+          bouton.className = 'tele-porte__go';
+          bouton.innerHTML = ICONE_TEL + 'Prendre le fichier · APK';
+          bouton.setAttribute('data-version', v0.version);
+        }
+        if (etiquette) {
+          etiquette.className = 'tele-porte__but';
+          etiquette.innerHTML = ICONE_TEL + 'Télécharger';
+        }
       } else {
         porte.setAttribute('aria-disabled', 'true');
         if (pied) { pied.className = 'tele-porte__pied tele-porte__pied--attente'; pied.textContent = 'Indisponible pour le moment'; }
         if (coin) { coin.hidden = false; coin.textContent = 'Indisponible'; }
+        if (bouton) { bouton.className = 'tele-porte__go tele-porte__go--attente'; bouton.textContent = 'Bientôt disponible'; }
+        if (etiquette) { etiquette.className = 'tele-porte__but'; etiquette.textContent = 'Indisponible'; }
       }
     });
   }
