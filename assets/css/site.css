@@ -782,7 +782,7 @@ body.menu-ouvert .panneau a{opacity:1;transform:none}
    ──────────────────────────────────────────────────────────────────────────────
    Décisions (séance du 12/11) :
      · la MAQUETTE passe avant le texte : un iMac vu de trois quarts avec la
-       douchette sur son support (Stockia), une fenêtre macOS (D.D- Spirity) ;
+       douchette sur son support (PharmaCaisse POS), une fenêtre macOS (D.D- Spirity) ;
      · le texte dit d'abord QUEL PROBLÈME c'est, et pour qui — le terminal de
        vente des pharmacies, pas « un logiciel de gestion commerciale » ;
      · les captures ne sont plus une liste d'images nues : chacune est posée
@@ -1047,7 +1047,7 @@ h2.phare__dit { margin:0 }
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   SUR LA BOÎTE : 2D ET 1D (page Stockia)
+   SUR LA BOÎTE : 2D ET 1D (page PharmaCaisse POS)
    Deux colonnes : le texte explique, la figure montre un VRAI code 2D que le
    visiteur peut scanner avec son téléphone — c'est la meilleure définition d'un
    code 2D qu'on puisse donner à un pharmacien.
@@ -1079,7 +1079,7 @@ h2.phare__dit { margin:0 }
 @media (max-width:900px) { .codes { grid-template-columns:minmax(0,1fr) } }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   LES PRIX ET L'ABONNEMENT (pages produit Stockia et D.D- Spirity)
+   LES PRIX ET L'ABONNEMENT (pages produit PharmaCaisse POS et D.D- Spirity)
    ──────────────────────────────────────────────────────────────────────────
    Trois choses, dans cet ordre, et c'est l'ordre qui compte :
      1. l'essai — ce qu'on peut faire sans payer un franc ;
@@ -1125,7 +1125,7 @@ h2.phare__dit { margin:0 }
   object-position:center 42% }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   LA BIBLIOTHÈQUE ET LE SUIVI DE LOT (page Stockia)
+   LA BIBLIOTHÈQUE ET LE SUIVI DE LOT (page PharmaCaisse POS)
    ──────────────────────────────────────────────────────────────────────────
    Le client : « les pharmacies ne peuvent pas comprendre directement ce que
    peut bien être une bibliothèque dans ce contexte ». D'où une mise en page

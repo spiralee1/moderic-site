@@ -111,7 +111,7 @@ pages.forEach(f => {
 });
 ok('l’accueil porte les données de l’entreprise', /"@type": "Organization"/.test(lire('index.html')));
 ok('chaque page produit porte son SoftwareApplication',
-  /"@type": "SoftwareApplication"/.test(lire('stockia.html')) && /"@type": "SoftwareApplication"/.test(lire('dd-spirity.html')));
+  /"@type": "SoftwareApplication"/.test(lire('pharmacaisse-pos.html')) && /"@type": "SoftwareApplication"/.test(lire('dd-spirity.html')));
 
 /* ── 6. images ── */
 let images = 0;
@@ -134,7 +134,7 @@ pages.forEach(f => {
 });
 
 /* ── 8. les téléchargements ── */
-['stockia', 'ddSpirity'].forEach(k => ok('le fichier de téléchargement déclare « ' + k + ' »', new RegExp('\\b' + k + '\\s*:').test(config)));
+['pharmacaisse', 'ddSpirity'].forEach(k => ok('le fichier de téléchargement déclare « ' + k + ' »', new RegExp('\\b' + k + '\\s*:').test(config)));
 const pagesTele = pages.filter(f => /data-tele=/.test(lire(f)));
 ok('les blocs de téléchargement existent (' + pagesTele.length + ' pages)', pagesTele.length >= 2);
 let blocs = 0, inconnus = 0;
@@ -166,7 +166,7 @@ ok('le bleu ciel est la couleur identitaire', /--azur:#3FA0D8/.test(css));
 ok('aucun fond sombre dominant dans la feuille (pas de --encre:#0…  en fond de page)',
   !/body\{[^}]*background:var\(--encre\)/.test(css));
 ok('aucune section numérotée 01 / 02 / 03 dans le HTML',
-  !pages.some(f => /<span[^>]*>\s*0[1-9]\s*[—–-]/.test(lire(f)) && !/Stockia|Spirity/.test('')));
+  !pages.some(f => /<span[^>]*>\s*0[1-9]\s*[—–-]/.test(lire(f)) && !/PharmaCaisse POS|Spirity/.test('')));
 const num = [];
 pages.forEach(f => { (lire(f).match(/>\s*0[1-9]\s*</g) || []).forEach(x => num.push(f + ':' + x.trim())); });
 ok('aucun faux numéro de section (01, 02, 03…) dans le contenu', num.length === 0, num.join(' '));
@@ -181,8 +181,8 @@ ok('l’accueil porte les sections demandées par le client',
 ok('la philosophie est présentée SANS numérotation',
   /La réflexion/.test(accueil) && !/<ol|1\.\s*La réflexion|>01</.test(accueil));
 ok('les logiciels n’ont qu’une place discrète sur l’accueil (moins de 30 % des liens)',
-  (accueil.match(/stockia\.html|dd-spirity\.html/g) || []).length <= 6,
-  (accueil.match(/stockia\.html|dd-spirity\.html/g) || []).length + ' liens');
+  (accueil.match(/pharmacaisse-pos\.html|dd-spirity\.html/g) || []).length <= 6,
+  (accueil.match(/pharmacaisse-pos\.html|dd-spirity\.html/g) || []).length + ' liens');
 ok('l’accueil porte un emplacement de film institutionnel, réservé et dit comme tel',
   /emplacement/i.test(accueil) && /film institutionnel|FILM/i.test(accueil));
 ok('aucune vidéo d’entreprise n’est fabriquée sur l’accueil', !/<video/.test(accueil));
@@ -190,40 +190,40 @@ ok('le film n’est chargé que s’il existe réellement',
   /institutionnel\.mp4/.test(js) && /loadedmetadata/.test(js));
 
 /* ── 13. les pages produit décrivent le logiciel réel ── */
-const stockiaH = lire('stockia.html');
-ok('Stockia est présenté comme un TERMINAL DE VENTE (POS), pas comme un tableur de gestion',
-  /terminal de vente/i.test(stockiaH) && /PointOfSaleApplication/.test(stockiaH), 'mention « terminal de vente » absente');
-ok('la page Stockia dit Windows ET Android, et qu’il est conçu pour les pharmacies',
-  /Windows/.test(stockiaH) && /Android/.test(stockiaH) && /pharmacie/i.test(stockiaH));
-ok('la page Stockia nomme ses fonctions réelles (douchette, monnaie, péremption, crédit)',
-  /douchette/i.test(stockiaH) && /monnaie/i.test(stockiaH) && /péremption/i.test(stockiaH) && /crédit/i.test(stockiaH));
-ok('la page Stockia montre les captures réelles du logiciel',
-  (stockiaH.match(/assets\/medias\/stockia-/g) || []).length >= 4,
-  (stockiaH.match(/assets\/medias\/stockia-/g) || []).length + ' captures');
+const pharmacaisseH = lire('pharmacaisse-pos.html');
+ok('PharmaCaisse POS est présenté comme un TERMINAL DE VENTE (POS), pas comme un tableur de gestion',
+  /terminal de vente|la caisse/i.test(pharmacaisseH) && /PointOfSaleApplication/.test(pharmacaisseH), 'mention « caisse / terminal de vente » absente');
+ok('la page PharmaCaisse POS dit Windows ET Android, et qu’il est conçu pour les pharmacies',
+  /Windows/.test(pharmacaisseH) && /Android/.test(pharmacaisseH) && /pharmacie/i.test(pharmacaisseH));
+ok('la page PharmaCaisse POS nomme ses fonctions réelles (douchette, monnaie, péremption, crédit)',
+  /douchette/i.test(pharmacaisseH) && /monnaie/i.test(pharmacaisseH) && /péremption/i.test(pharmacaisseH) && /crédit/i.test(pharmacaisseH));
+ok('la page PharmaCaisse POS montre les captures réelles du logiciel',
+  (pharmacaisseH.match(/assets\/medias\/pharmacaisse-/g) || []).length >= 4,
+  (pharmacaisseH.match(/assets\/medias\/pharmacaisse-/g) || []).length + ' captures');
 const ddH = lire('dd-spirity.html');
 ok('la page D.D- Spirity nomme ses fonctions réelles (portillon, appel, carte, paie)',
   /portillon/i.test(ddH) && /appel/i.test(ddH) && /carte/i.test(ddH) && /paie/i.test(ddH));
 ok('la page D.D- Spirity explique l’application de terrain',
   /téléphone/i.test(ddH) && /terrain/i.test(ddH));
 ok('aucun superlatif de vitrine dans les pages produit',
-  !/(révolutionnaire|incroyable|leader|n°1|meilleur logiciel|solution innovante)/i.test(stockiaH + ddH));
+  !/(révolutionnaire|incroyable|leader|n°1|meilleur logiciel|solution innovante)/i.test(pharmacaisseH + ddH));
 ok('aucune promesse de fonctionnalité future sur les pages produit',
-  !/(bientôt disponible sur|prochainement|à venir en version)/i.test(stockiaH + ddH));
+  !/(bientôt disponible sur|prochainement|à venir en version)/i.test(pharmacaisseH + ddH));
 
 /* ── 14. LES PRIX, ET LA RÈGLE DU PAIEMENT (demande du client, 13/11) ──
    Le client : « indiquer les prix de l'abonnement pour les deux logiciels ; le paiement
    s'effectue dans le logiciel après la période d'essai et non sur le site internet. » Ces
-   montants-là existent déjà dans les logiciels (Stockia : config.ts ; D.D- : 07-licence.js) :
+   montants-là existent déjà dans les logiciels (PharmaCaisse POS : config.ts ; D.D- : 07-licence.js) :
    le contrôle les reprend ICI comme référence, pour qu'une page ne puisse pas en inventer
    d'autres — et pour qu'on ne puisse pas ajouter un bouton de paiement sans le voir. » */
 (function prix() {
-  const stockia = lire('stockia.html'), dd = lire('dd-spirity.html'), terrain = lire('dd-spirity-terrain.html');
-  /* Stockia — les trois montants approuvés du logiciel */
-  ok('la page Stockia donne le prix mensuel (15,99 $)', /15,99\s*\$/ .test(stockia));
-  ok('la page Stockia donne le prix annuel (148,99 $)', /148,99\s*\$/.test(stockia));
-  ok('la page Stockia donne l’offre de lancement (99,99 $/an, 20 premières officines)',
-    /99,99\s*\$/.test(stockia) && /20 premi/i.test(stockia));
-  ok('la page Stockia dit l’essai de 15 jours', /15 jours/.test(stockia));
+  const pharmacaisse = lire('pharmacaisse-pos.html'), dd = lire('dd-spirity.html'), terrain = lire('dd-spirity-terrain.html');
+  /* PharmaCaisse POS — les trois montants approuvés du logiciel */
+  ok('la page PharmaCaisse POS donne le prix mensuel (15,99 $)', /15,99\s*\$/ .test(pharmacaisse));
+  ok('la page PharmaCaisse POS donne le prix annuel (148,99 $)', /148,99\s*\$/.test(pharmacaisse));
+  ok('la page PharmaCaisse POS donne l’offre de lancement (99,99 $/an, 20 premières officines)',
+    /99,99\s*\$/.test(pharmacaisse) && /20 premi/i.test(pharmacaisse));
+  ok('la page PharmaCaisse POS dit l’essai de 15 jours', /15 jours/.test(pharmacaisse));
   /* D.D- Spirity — les deux formules du poste */
   ok('la page D.D- Spirity donne le prix trimestriel (89,99 $)', /89,99\s*\$/.test(dd));
   ok('la page D.D- Spirity donne le prix annuel (299,99 $)', /299,99\s*\$/.test(dd));
@@ -233,9 +233,9 @@ ok('aucune promesse de fonctionnalité future sur les pages produit',
     /aucune licence à part/i.test(terrain) || /comprise dans l’abonnement/i.test(terrain) || /comprise dans l.abonnement/i.test(terrain));
   /* la règle du paiement, dite sur les deux pages */
   ok('les deux pages disent que le paiement se fait DANS LE LOGICIEL',
-    /paiement se fait dans le logiciel/i.test(stockia) && /paiement se fait dans le logiciel/i.test(dd));
+    /paiement se fait dans le logiciel/i.test(pharmacaisse) && /paiement se fait dans le logiciel/i.test(dd));
   ok('et que le site n’encaisse rien (ni carte, ni Mobile Money)',
-    /ni\s+carte/i.test(stockia) && /ni\s+carte/i.test(dd) && /Mobile\s+Money/i.test(stockia) && /Mobile\s+Money/i.test(dd));
+    /ni\s+carte/i.test(pharmacaisse) && /ni\s+carte/i.test(dd) && /Mobile\s+Money/i.test(pharmacaisse) && /Mobile\s+Money/i.test(dd));
   /* aucune page ne doit mener vers un guichet de paiement */
   const paiement = [];
   pages.forEach(f => {
@@ -244,7 +244,7 @@ ok('aucune promesse de fonctionnalité future sur les pages produit',
   });
   ok('aucun lien de paiement en ligne nulle part sur le site', paiement.length === 0, paiement.join(', '));
   ok('pas de prétention de reconduction automatique (la clé porte une date)',
-    /pas de pr[ée]l[èe]vement automatique/i.test(stockia) && /14 jours de gr[âa]ce/i.test(dd));
+    /pas de pr[ée]l[èe]vement automatique/i.test(pharmacaisse) && /14 jours de gr[âa]ce/i.test(dd));
 })();
 
 /* ── 15. LA DOUCHETTE, EXPLIQUÉE POUR UN PHARMACIEN (13/11) ──
@@ -253,14 +253,14 @@ ok('aucune promesse de fonctionnalité future sur les pages produit',
    code-barres ». Le contrôle vérifie trois choses : que la page DÉFINIT la douchette en mots
    simples, qu'elle parle des DEUX codes (2D et 1D), et qu'un vrai code 2D est montré. » */
 (function douchette() {
-  const h = lire('stockia.html');
-  ok('la page Stockia définit la douchette en mots simples (lecteur de codes, pistolet)',
+  const h = lire('pharmacaisse-pos.html');
+  ok('la page PharmaCaisse POS définit la douchette en mots simples (lecteur de codes, pistolet)',
     /pistolet qui lit les codes/i.test(h) || /lecteur de codes/i.test(h));
   ok('elle parle des deux codes : 2D (DataMatrix / QR) ET 1D (EAN-13)',
     /DataMatrix/i.test(h) && /QR/i.test(h) && /EAN-?13/i.test(h));
   ok('elle dit que la plupart des boîtes portent le code 2D', /la plupart des/i.test(h) && /2D/.test(h));
   ok('elle prévient qu’il faut une douchette 2D, pas un laser 1D', /2D/i.test(h) && /laser/i.test(h));
-  ok('elle dit que Stockia reconnaît les deux et retombe sur le MÊME médicament',
+  ok('elle dit que PharmaCaisse POS reconnaît les deux et retombe sur le MÊME médicament',
     /m[êe]me\s+m[ée]dicament/i.test(h));
   ok('elle dit que le code 2D porte la péremption et le lot (et que le n° de série est ignoré)',
     /p[ée]remption/i.test(h) && /num[ée]ro de s[ée]rie/i.test(h));
@@ -284,10 +284,10 @@ ok('aucune promesse de fonctionnalité future sur les pages produit',
      · le suivi de lot dit les quatre choses qui comptent : FEFO, vente bloquée si périmé,
        péremption < 3 mois, rappel fabricant. » */
 (function bibliotheque() {
-  const h = lire('stockia.html');
+  const h = lire('pharmacaisse-pos.html');
   /* — les chiffres, recalculés dans le fichier du logiciel (hors site) — */
   let lignes = null, sources = {}, verification = { verifie: 0, aConfirmer: 0 }, codesBarres = 0;
-  const dico = '/home/user/Stockia--Pharmacie-Windows-PC/desktop/dictionary.js';
+  const dico = '/home/user/PharmaCaisse POS--Pharmacie-Windows-PC/desktop/dictionary.js';
   try {
     const d = fs.readFileSync(dico, 'utf8');
     lignes = (d.match(/"name":/g) || []).length;
@@ -343,7 +343,7 @@ ok('aucune promesse de fonctionnalité future sur les pages produit',
   const accueil = lire('index.html');
   const vignettes = [...accueil.matchAll(/creation__vignette"><img src="assets\/medias\/([^"]+)"/g)].map(m => m[1]);
   ok('l’accueil montre trois créations, chacune avec sa vignette', vignettes.length === 3, vignettes.join(' · '));
-  ok('la vignette de Stockia est le comptoir de pharmacie', /^maquette-stockia/.test(vignettes[0] || ''), vignettes[0]);
+  ok('la vignette de PharmaCaisse POS est le comptoir de pharmacie', /^maquette-pharmacaisse/.test(vignettes[0] || ''), vignettes[0]);
   ok('la vignette de D.D- Spirity est le POSTE WINDOWS, pas la version de terrain',
     /^maquette-dd/.test(vignettes[1] || ''), vignettes[1]);
   ok('la vignette de Spirity Terrain est le téléphone', /^android-accueil/.test(vignettes[2] || ''), vignettes[2]);

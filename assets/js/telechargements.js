@@ -19,10 +19,10 @@
    ══════════════════════════════════════════════════════════════════════════════ */
 window.MODERIC_TELECHARGEMENTS = {
 
-  /* ───────────────────────────── STOCKIA ───────────────────────────── */
-  stockia: {
+  /* ──────────────────────── PHARMACAISSE POS ──────────────────────── */
+  pharmacaisse: {
     windows: {
-      url: '',              // ex. 'https://spiralee1.github.io/moderic-site/telechargements/Stockia-Caisse-Setup-3.4.2.exe'
+      url: '',              // ex. 'https://spiralee1.github.io/moderic-site/telechargements/PharmaCaisse-POS-Setup-4.1.0.exe'
       version: '',          // ex. '3.4.2'
       taille: '',           // ex. '82,1 Mo'
       sha256: '',           // 64 caractères hexadécimaux
@@ -62,6 +62,6 @@ window.MODERIC_TELECHARGEMENTS = {
   }
 
   /* AJOUTER UN LOGICIEL : ajoutez une clé ici (ex. `kiosque: { windows: {…} }`), puis une
-     page sur le modèle de stockia.html et une entrée dans la navigation. Rien d'autre :
+     page sur le modèle de pharmacaisse-pos.html et une entrée dans la navigation. Rien d'autre :
      les boutons se nourrissent de ce fichier. */
 };

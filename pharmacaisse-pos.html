@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PharmaCaisse POS — la caisse des pharmacies · Windows &amp; Android · Montherik Software</title>
+<meta name="description" content="PharmaCaisse POS est la caisse des pharmacies : on bipe la boîte, le médicament est reconnu, la monnaie se calcule en francs et en dollars, le stock se déduit et le ticket sort. Même logiciel sous Windows et sous Android — conçu pour la RDC, à l'aise hors connexion.">
+<link rel="canonical" href="https://spiralee1.github.io/moderic-site/pharmacaisse-pos.html">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Montherik Software">
+<meta property="og:locale" content="fr_CD">
+<meta property="og:title" content="PharmaCaisse POS — la caisse des pharmacies · Windows &amp; Android · Montherik Software">
+<meta property="og:description" content="On bipe la boîte, la caisse fait le reste : le médicament reconnu, la monnaie en francs et en dollars, le stock déduit, le ticket qui sort. Le même logiciel sous Windows et sous Android.">
+<meta property="og:image" content="https://spiralee1.github.io/moderic-site/assets/medias/maquette-pharmacaisse.jpg">
+<meta property="og:url" content="https://spiralee1.github.io/moderic-site/pharmacaisse-pos.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preload" href="assets/typo/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/typo/InstrumentSans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PharmaCaisse POS",
+  "alternateName": "La caisse des pharmacies",
+  "applicationCategory": "PointOfSaleApplication",
+  "operatingSystem": "Windows, Android",
+  "description": "Caisse (point de vente) pour pharmacies : encaissement à la douchette, monnaie rendue en francs congolais et en dollars, stock déduit à chaque vente, dates de péremption bloquantes, crédits patients, fidélité par numéro de téléphone, reçus thermiques ou PDF, archives annuelles. Fonctionne hors ligne ; les versions Windows et Android ont les mêmes fonctions.",
+  "screenshot": "https://spiralee1.github.io/moderic-site/assets/medias/maquette-pharmacaisse.jpg",
+  "publisher": { "@type": "Organization", "name": "Montherik Software" },
+  "featureList": ["Encaissement par douchette USB", "Monnaie rendue en FC et USD", "Stock déduit à l'encaissement", "Lots et dates de péremption", "Crédits et avances patients", "Fidélité par numéro de téléphone", "Reçu thermique 58/80 mm ou PDF", "Archives et réimpression des tickets", "Bibliothèque de 8 167 médicaments"]
+}
+</script>
+</head>
+<body>
+
+<header class="barre">
+  <a class="marque" href="index.html" aria-label="Montherik Software — accueil">
+    <svg class="marque__sceau" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="none" stroke="#3FA0D8" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="252 28" transform="rotate(128 50 50)"/><text x="50" y="53" text-anchor="middle" dominant-baseline="central" fill="#0A3E58" font-family="Instrument Serif, Georgia, serif" font-size="46" font-style="italic">M</text><circle cx="50" cy="7" r="4.6" fill="#3FA0D8"/></svg>
+    <span><span class="marque__mot">Montherik<i>.</i></span><span class="marque__sous">Software · Kinshasa</span></span>
+  </a>
+  <nav class="barre__nav" aria-label="Navigation principale">
+        <a class="barre__lien" href="index.html#entreprise">Notre entreprise</a>
+        <a class="barre__lien" href="index.html#vision">Notre vision</a>
+        <a class="barre__lien" href="index.html#creations">Nos créations</a>
+        <a class="barre__lien" href="index.html#partenaires">Partenaires</a>
+        <a class="barre__lien" href="contact.html">Contact</a>
+  </nav>
+  <a class="barre__appel" href="contact.html">Nous écrire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
+  <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<div class="panneau">
+  <a href="index.html#entreprise">Notre entreprise<small>Qui nous sommes</small></a>
+  <a href="index.html#vision">Notre vision<small>Au-delà de l’existant</small></a>
+  <a href="index.html#philosophie">Notre philosophie<small>La qualité, dans les détails</small></a>
+  <a href="index.html#creations">Nos créations<small>PharmaCaisse POS · D.D- Spirity</small></a>
+  <a href="contact.html">Contact<small>Commencer un échange</small></a>
+  <div class="panneau__pied">Kinshasa, République démocratique du Congo<br>WhatsApp +243 983 009 563<br>Heure de l’atelier : <span data-heure>—</span></div>
+</div>
+
+
+<section class="section bande bande--1" style="padding-top:calc(var(--barre) + clamp(24px,4vw,52px));padding-bottom:0">
+  <div class="bande__decor" aria-hidden="true"><span class="bande__arc bande__arc--1"></span><span class="bande__arc bande__arc--2"></span><span class="bande__halo bande__halo--a"></span><span class="bande__points"></span></div>
+  <div class="section__page">
+    <div class="produit-tete">
+      <div>
+        <div class="produit-fil" data-monter>
+          <a href="index.html">Accueil</a><span>·</span><a href="index.html#creations">Nos créations</a><span>·</span><span>PharmaCaisse POS</span>
+        </div>
+        <div class="produit-marque" data-monter data-rang="1">
+          <img src="assets/img/pharmacaisse-logo-256.png" alt="Emblème de PharmaCaisse POS" width="64" height="64">
+          <span class="etiquette" style="margin:0">La caisse · pharmacie</span>
+        </div>
+        <h1 class="produit-nom" data-ligne>PharmaCaisse <i>POS</i></h1>
+        <p class="produit-accroche" data-monter data-rang="1">
+          <strong>La caisse des pharmacies.</strong> La boîte passe devant la douchette, le médicament
+          est reconnu, la monnaie s'affiche en francs <b>et</b> en dollars, le stock baisse et le
+          ticket sort — pendant que la file avance. Le même logiciel, à l'identique, sous
+          <b>Windows</b> et sous <b>Android</b>.
+        </p>
+        <div class="produit-puces" data-monter data-rang="2">
+          <span>Windows &amp; Android</span><span>Douchette USB</span><span>Hors ligne</span><span>Billets et pièces</span><span>Reçu 58 / 80 mm</span>
+        </div>
+        <div class="produit-actions" data-monter data-rang="2">
+          <a class="bouton bouton--plein" href="#telecharger">Télécharger PharmaCaisse POS <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 11L12 15.5 16.5 11M5 19h14"/></svg></a>
+          <a class="bouton bouton--ligne" href="contact.html">Demander une démonstration</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- la maquette : un iMac sur le comptoir, la douchette à côté -->
+  <div class="maquette" data-monter data-rang="2">
+    <picture><source media="(max-width:760px)" srcset="assets/medias/maquette-pharmacaisse-petit.jpg"><img src="assets/medias/maquette-pharmacaisse.jpg" alt="PharmaCaisse POS installé sur un poste de vente de pharmacie : écran, clavier, souris, imprimante à tickets, douchette sur son support et tiroir-caisse" width="3840" height="2200" fetchpriority="high"></picture>
+    <div class="maquette__pied">
+      <p class="maquette__legende">Le poste de vente complet, tel qu'il s'installe au comptoir d'une pharmacie :</p>
+      <ul class="maquette__liste">
+        <li>écran et caisse</li>
+        <li>imprimante thermique</li>
+        <li>ticket qui sort</li>
+        <li>douchette code-barres</li>
+        <li>clavier et souris</li>
+        <li>tiroir-caisse</li>
+        <li>bocaux du rayon, derrière</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LE PROBLÈME, PUIS LA RÉPONSE ─── -->
+<section class="section bande bande--2">
+  <div class="bande__decor" aria-hidden="true"><span class="bande__arc bande__arc--1"></span><span class="bande__arc bande__arc--2"></span><span class="bande__halo bande__halo--a"></span><span class="bande__points"></span></div>
+  <div class="section__page">
+    <div class="phare" data-ligne>
+      <div class="phare__filet"></div>
+      <span class="etiquette" style="margin-bottom:14px">Le problème</span>
+      <p class="phare__dit">La file au comptoir n'attend pas.<br><i>Elle part si la caisse hésite.</i></p>
+    </div>
+
+    <div class="probleme">
+      <div class="probleme__col" data-monter data-rang="1">
+        <h2>Ce qui coûte du temps, chaque jour</h2>
+        <ul class="liste-cout">
+          <li>Chercher un médicament dans un cahier, ou dans la mémoire de celui qui est là.</li>
+          <li>Rendre la monnaie à la main, en francs et en dollars, à la fin de chaque vente.</li>
+          <li>Découvrir qu'une boîte est périmée <b>après</b> l'avoir vendue.</li>
+          <li>Recompter le stock le soir, et ne jamais tomber juste.</li>
+          <li>Oublier qui a pris à crédit, et sur quel carnet.</li>
+        </ul>
+      </div>
+      <div class="probleme__col" data-monter data-rang="2">
+        <h2>Ce que PharmaCaisse POS fait, dans l'ordre</h2>
+        <ul class="liste-reponse">
+          <li>Un <b>code-barres</b>, et le médicament est reconnu avec son prix et sa boîte.</li>
+          <li>Le montant remis, et la <b>monnaie s'affiche</b> en FC et en USD, au taux du jour.</li>
+          <li>Une boîte périmée est <b>refusée à la caisse</b> — la vente est bloquée.</li>
+          <li>Le <b>stock se déduit</b> tout seul, et le bon d'entrée garde le prix d'achat.</li>
+          <li>Le crédit est <b>au nom du patient</b>, avec ses avances et son reste.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── UNE VENTE, EN QUATRE GESTES ─── -->
+<section class="section bande bande--3">
+  <div class="bande__decor" aria-hidden="true"><span class="bande__arc bande__arc--1"></span><span class="bande__arc bande__arc--2"></span><span class="bande__halo bande__halo--a"></span><span class="bande__points"></span></div>
+  <div class="section__page">
+    <div class="deux" style="margin-top:0">
+      <div class="phare" data-ligne>
+        <div class="phare__filet"></div>
+        <span class="etiquette" style="margin-bottom:14px">Une vente</span>
+        <p class="phare__dit">Quatre gestes, <i>et le client est parti.</i></p>
+      </div>
+      <p class="chapo" data-monter data-rang="1" style="align-self:end">
+        Ce n'est pas une description commerciale : c'est l'ordre réel du geste au comptoir.
+      </p>
+    </div>
+
+    <div class="gestes">
+      <div class="geste" data-monter><span class="geste__n" aria-hidden="true">·</span>
+        <h3>Vous bipez la boîte</h3>
+        <p>La douchette est toujours en écoute. Sans douchette, deux lettres suffisent : le
+        dictionnaire embarqué reconnaît les médicaments de l'officine, avec leur prix et le nombre
+        de plaquettes par boîte.</p>
+        <div class="geste__note">douchette USB · deux lettres</div>
+      </div>
+      <div class="geste" data-monter data-rang="1"><span class="geste__n" aria-hidden="true">·</span>
+        <h3>Le prix se pose, la quantité s'ajuste</h3>
+        <p>Une boîte qui se détaille se vend à la plaquette, à l'unité ou à la demi. Le prix suit,
+        et une remise reste possible — elle s'écrit.</p>
+        <div class="geste__note">boîte · plaquette · unité · demi</div>
+      </div>
+      <div class="geste" data-monter data-rang="2"><span class="geste__n" aria-hidden="true">·</span>
+        <h3>L'argent remis, la monnaie rendue</h3>
+        <p>Montant libre, ou touches 10 000 / 20 000 / 50 000. La monnaie s'affiche en francs
+        congolais <b>et</b> en dollars ; sous Windows, elle est même décomposée en billets et en
+        pièces, pour la rendre sans réfléchir.</p>
+        <div class="geste__note">FC et USD · billets et pièces</div>
+      </div>
+      <div class="geste" data-monter data-rang="3"><span class="geste__n" aria-hidden="true">·</span>
+        <h3>Le stock baisse, le reçu sort</h3>
+        <p>Espèces, Mobile Money, carte ou crédit. Le stock se déduit, le reçu part sur
+        l'imprimante thermique — ou en PDF — et le ticket entre dans les archives de l'année.</p>
+        <div class="geste__note">reçu 58 / 80 mm ou PDF</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LES ÉCRANS, EN MAQUETTES ─── -->
+<section class="section bande bande--1" id="ecrans">
+  <div class="bande__decor" aria-hidden="true"><span class="bande__arc bande__arc--1"></span><span class="bande__arc bande__arc--2"></span><span class="bande__halo bande__halo--a"></span><span class="bande__points"></span></div>
+  <div class="section__page">
+    <div class="deux" style="margin-top:0">
+      <div class="phare" data-ligne>
+        <div class="phare__filet"></div>
+        <span class="etiquette" style="margin-bottom:14px">Les écrans</span>
+        <p class="phare__dit">Le comptoir, <i>écran par écran.</i></p>
+      </div>
+      <p class="chapo" data-monter data-rang="1" style="align-self:end">
+        Captures du logiciel lui-même, présentées comme des fenêtres de bureau. Le nom de
+        l'officine, les produits et les montants sont ceux d'une pharmacie de démonstration : ce sont
+        des captures, ni maquette ni image retouchée. La version Android, elle, se reconnaît à sa
+        barre de gestes et à ses zones larges — même caisse, autre dessin, comme le montre la section
+        des deux plateformes un peu plus bas.
+      </p>
+    </div>
+
+    <div class="fenetres">
+      <figure class="fenetre-mac" data-monter>
+        <div class="fenetre-mac__barre"><i></i><i></i><i></i><span>La caisse — panier et encaissement</span></div>
+        <img src="assets/medias/pharmacaisse-caisse.jpg" alt="L'écran de caisse de PharmaCaisse POS : le panier des médicaments à gauche, le terminal d'encaissement à droite avec la monnaie à rendre" loading="lazy" width="2400" height="1394">
+        <figcaption>La caisse : le panier à gauche, l'encaissement à droite, la monnaie rendue en FC</figcaption>
+      </figure>
+      <figure class="fenetre-mac" data-monter data-rang="1">
+        <div class="fenetre-mac__barre"><i></i><i></i><i></i><span>Stock, lots et péremption</span></div>
+        <img src="assets/medias/pharmacaisse-stock.jpg" alt="L'écran de stock de PharmaCaisse POS : les médicaments du rayon, les dates de péremption, le prix d'achat par plaquette" loading="lazy" width="2400" height="1394">
+        <figcaption>Le stock : chaque boîte, sa péremption, son prix d'achat</figcaption>
+      </figure>
+      <figure class="fenetre-mac" data-monter data-rang="2">
+        <div class="fenetre-mac__barre"><i></i><i></i><i></i><span>L'accueil — l'état de l'officine</span></div>
+        <img src="assets/medias/pharmacaisse-accueil.jpg" alt="L'accueil de PharmaCaisse POS : le total vendu du jour, le capital du stock, le gain net et la péremption proche" loading="lazy" width="2400" height="1394">
+        <figcaption>L'accueil : le jour, le capital, le gain net et ce qui périme — avant d'ouvrir la caisse</figcaption>
+      </figure>
+      <figure class="fenetre-mac" data-monter data-rang="3">
+        <div class="fenetre-mac__barre"><i></i><i></i><i></i><span>Histoires et archives</span></div>
+        <img src="assets/medias/pharmacaisse-histoires.jpg" alt="L'écran d'historique de PharmaCaisse POS : le total vendu, le gain net, les tickets de l'année" loading="lazy" width="2400" height="1394">
+        <figcaption>Les archives : total vendu, gain net, tickets de l'année</figcaption>
+      </figure>
+      <figure class="fenetre-mac" data-monter data-rang="4">
+        <div class="fenetre-mac__barre"><i></i><i></i><i></i><span>Patients et fidélité</span></div>
+        <img src="assets/medias/pharmacaisse-patients.jpg" alt="L'écran patients de PharmaCaisse POS : fidélité par numéro de téléphone, points et badge" loading="lazy" width="2400" height="1394">
+        <figcaption>Les patients : des points sur un numéro de téléphone, sans nom à saisir</figcaption>
+      </figure>
+      <figure class="fenetre-mac" data-monter data-rang="5">
+        <div class="fenetre-mac__barre"><i></i><i></i><i></i><span>Réglages du comptoir</span></div>
+        <img src="assets/medias/pharmacaisse-reglages.jpg" alt="Les réglages de PharmaCaisse POS : le nom de l'officine, la monnaie, l'imprimante et la douchette" loading="lazy" width="2400" height="1394">
+        <figcaption>Les réglages : l'officine, la monnaie, l'imprimante et la douchette</figcaption>
+      </figure>
+    </div>
+
+    <div class="note" style="margin-top:clamp(20px,3vw,32px);max-width:none;background:rgba(255,255,255,.8);border-left-color:var(--azur)">
+      <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--texte-doux)">
+        <b style="color:var(--encre);font-weight:600">Sous Android, c'est le même travail, dessiné pour un pouce.</b>
+        Même caisse, même stock, même bibliothèque, même patients, mêmes réglages — mais une barre
+        de gestes en bas de l'écran (Accueil, Caisse, Stock, Histoires, Patients, Réglages), des zones
+        larges qu'on touche sans viser, et la caméra du téléphone qui tient le rôle de la douchette.
+        Rien n'a été retiré au passage : c'est le même logiciel, avec un autre dessin.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LES DEUX PÉRIPHÉRIQUES QUI FONT UN COMPTOIR ─── -->
+<section class="section bande bande--2" id="peripheriques">
+  <div class="bande__decor" aria-hidden="true"><span class="bande__arc bande__arc--1"></span><span class="bande__arc bande__arc--2"></span><span class="bande__halo bande__halo--a"></span><span class="bande__points"></span></div>
+  <div class="section__page">
+    <div class="deux" style="margin-top:0">
+      <div class="phare" data-ligne>
+        <div class="phare__filet"></div>
+        <span class="etiquette" style="margin-bottom:14px">Au comptoir</span>
+        <p class="phare__dit">La douchette et l'imprimante<br><i>ne sont pas des accessoires.</i></p>
+      </div>
+      <p class="chapo" data-monter data-rang="1" style="align-self:end">
+        Ce sont elles qui font la différence entre un logiciel où l'on tape et un comptoir où l'on
+        sert. Voilà ce qu'elles changent, concrètement, et ce qu'il faut acheter.
+      </p>
+    </div>
+
+    <div class="peripheriques">
+      <div class="peripherique" data-monter>
+        <svg class="peripherique__dessin" viewBox="0 0 150 190" fill="none" aria-hidden="true">
+          <rect x="58" y="160" width="52" height="12" rx="6" fill="#E8EEF2" stroke="#9FB6C6" stroke-width="1.6"/>
+          <rect x="74" y="96" width="20" height="70" rx="8" fill="#F4F8FA" stroke="#9FB6C6" stroke-width="1.6"/>
+          <rect x="56" y="44" width="56" height="58" rx="16" fill="#FBFDFE" stroke="#7E9CB0" stroke-width="2"/>
+          <rect x="66" y="58" width="36" height="14" rx="5" fill="#12212B"/>
+          <rect x="58" y="22" width="52" height="26" rx="10" fill="#FBFDFE" stroke="#7E9CB0" stroke-width="2"/>
+          <rect x="68" y="30" width="32" height="9" rx="4" fill="#12212B" opacity=".85"/>
+          <circle cx="84" cy="92" r="3" fill="#B3392F"/>
+          <path d="M24 60 h14 v-18 h-14 z" fill="#E3F0F7" stroke="#7E9CB0" stroke-width="1.4"/>
+          <path d="M31 34 v8 M27 38 h8" stroke="#3FA0D8" stroke-width="2" stroke-linecap="round"/>
+          <path d="M108 50 q14 6 0 18" stroke="#3FA0D8" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5"/>
+        </svg>
+        <div>
+          <h3>La douchette, c'est un pistolet qui lit les codes</h3>
+          <p>On l'appelle aussi <b>lecteur de codes</b>, ou « scanner ». On la tient comme un stylo, on
+          vise le code collé sur la boîte, on appuie : une lumière balaie le code, un bip confirme,
+          et le médicament apparaît dans le panier. <b>Rien à taper, rien à chercher dans la
+          liste.</b></p>
+          <p style="margin-top:10px">Elle se branche en USB et se comporte comme un clavier : elle
+          « tape » le code puis Entrée. <b>Aucun pilote à installer</b>, aucun réglage — PharmaCaisse
+          POS écoute et trouve la boîte. Scannée deux fois, c'est la quantité qui monte au lieu d'une
+          deuxième ligne.</p>
+          <div class="compatibilite">
+            <span>Douchette USB (mode clavier)</span><span>Lecteur 2D obligatoire</span><span>Caméra du téléphone</span>
+          </div>
+          <div class="peripherique__note">mode clavier · aucun pilote · 2D et 1D</div>
+        </div>
+      </div>
+
+      <div class="peripherique" data-monter data-rang="1">
+        <svg class="peripherique__dessin" viewBox="0 0 150 190" fill="none" aria-hidden="true">
+          <rect x="26" y="102" width="98" height="62" rx="10" fill="#FBFDFE" stroke="#7E9CB0" stroke-width="2"/>
+          <rect x="38" y="112" width="74" height="26" rx="6" fill="#EEF4F7" stroke="#9FB6C6" stroke-width="1.4"/>
+          <rect x="46" y="134" width="58" height="5" rx="2.5" fill="#20302E"/>
+          <circle cx="110" cy="152" r="4" fill="#1F8A52"/>
+          <rect x="30" y="164" width="90" height="9" rx="4.5" fill="#DCE7EC"/>
+          <rect x="44" y="18" width="62" height="86" rx="4" fill="#FFFFFF" stroke="#C3D3DC" stroke-width="1.4"/>
+          <path d="M52 30 h34 M52 40 h46 M52 50 h40 M52 60 h46 M52 70 h30 M52 80 h44" stroke="#8FA3AF" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="52" y="86" width="46" height="10" fill="#12212B" opacity=".7"/>
+        </svg>
+        <div>
+          <h3>L'imprimante sort le ticket, tout de suite</h3>
+          <p>Une imprimante thermique 58 ou 80 mm se branche en USB (ou en Bluetooth sur le
+          téléphone). <b>PharmaCaisse POS imprime sans passer par Windows</b> : pas de fenêtre
+          d'impression, pas de pilote à choisir — le ticket sort à l'encaissement, avec le nom de
+          l'officine, les lignes, le total, la monnaie rendue et un code-barres de ticket.</p>
+          <p style="margin-top:10px">Sans imprimante, rien ne bloque : le reçu part en <b>PDF</b>, et
+          il est toujours possible de réimprimer un ticket depuis les archives.</p>
+          <div class="compatibilite">
+            <span>Thermique 58 mm</span><span>Thermique 80 mm</span><span>USB</span><span>Bluetooth (téléphone)</span><span>PDF sinon</span>
+          </div>
+          <div class="peripherique__note">aucune fenêtre d'impression · réimpression possible</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CE QU'IL Y A SUR UNE BOÎTE : 2D ET 1D ── -->
+    <div class="codes" data-monter>
+      <div class="codes__texte">
+        <span class="etiquette">Sur la boîte</span>
+        <h3>Deux codes, et PharmaCaisse POS lit les deux</h3>
+        <p>Sur une boîte de médicament, il y a aujourd'hui <b>deux choses</b> — et souvent la
+        première seulement :</p>
+        <ul class="codes__liste">
+          <li><b>un code 2D</b> — c'est le carré, appelé <b>GS1 DataMatrix</b> ou <b>QR</b>. Il porte
+          le numéro du médicament, <b>la date de péremption</b>, le numéro de lot, et un numéro de
+          série propre à chaque boîte. C'est celui qu'on trouve maintenant sur la plupart des
+          conditionnements, parce qu'il permet de suivre la boîte jusqu'au patient.</li>
+          <li><b>un code-barres 1D</b> — les traits verticaux, l'<b>EAN-13</b>. Plus ancien, plus
+          court : il ne porte que le numéro du médicament.</li>
+        </ul>
+        <p style="margin-top:12px">La caisse <b>reconnaît les deux</b> et les ramène au <b>même
+        médicament</b> : le code 1D et le code 2D d'une même boîte donnent le même article. Elle
+        <b>ignore le numéro de série</b> de la boîte — sinon chaque boîte deviendrait une fiche
+        différente — et elle <b>remplit la péremption</b> toute seule quand le code 2D la contient.</p>
+        <p style="margin-top:12px"><b>Conséquence à l'achat :</b> prenez une douchette
+        <b>2D</b> (« lecteur d'images », <i>imager</i>), pas un lecteur laser 1D : un laser ne lit
+        pas les carrés. Sur Android, c'est la caméra du téléphone qui lit les deux.</p>
+      </div>
+      <div class="codes__figure">
+        <img src="assets/medias/code-2d-exemple.png" alt="Un exemple de code 2D du type de ceux portés par les boîtes de médicament, contenant un numéro de médicament GS1, une date de péremption et un numéro de lot" width="518" height="518">
+        <p class="codes__legende">Scannez-le avec l'appareil photo de votre téléphone : voilà ce que
+        la caisse lit sur une boîte.</p>
+        <code class="codes__brut">(01)06211000492018 (17)270831 (10)LOT1 (21)SERIE0042</code>
+        <p class="codes__note">Exemple de démonstration — aucun médicament réel n'est désigné par ce
+        numéro. Sur une vraie boîte, les quatre champs sont ceux du fabricant.</p>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:clamp(20px,3vw,32px);max-width:none;background:rgba(255,255,255,.8);border-left-color:var(--azur)">
+      <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--texte-doux)">
+        <b style="color:var(--encre);font-weight:600">Ce qu'il faut acheter, en clair :</b> une douchette
+        USB <b>2D</b> — un lecteur d'images, pas un laser 1D, parce que les boîtes portent aujourd'hui un
+        code carré ; et une imprimante thermique de tickets 58 ou 80 mm. Ce sont les deux seuls
+        périphériques dont la caisse a besoin — le tiroir-caisse, lui, se branche derrière l'imprimante
+        et s'ouvre à l'encaissement, comme sur n'importe quelle caisse.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DEUX PLATEFORMES, LE MÊME LOGICIEL ─── -->
+<section class="section bande bande--1" id="plateformes">
+  <div class="bande__decor" aria-hidden="true"><span class="bande__arc bande__arc--1"></span><span class="bande__arc bande__arc--2"></span><span class="bande__halo bande__halo--a"></span><span class="bande__points"></span></div>
+  <div class="section__page">
+    <div class="deux" style="margin-top:0">
+      <div class="phare" data-ligne>
+        <div class="phare__filet"></div>
+        <span class="etiquette" style="margin-bottom:14px">Windows ou Android</span>
+        <p class="phare__dit">Certaines officines ont un comptoir.<br><i>D'autres n'ont qu'un téléphone.</i></p>
+      </div>
+      <p class="chapo" data-monter data-rang="1" style="align-self:end">
+        Les deux versions font <strong>exactement les mêmes choses</strong> : même caisse, même stock,
+        même bibliothèque, mêmes prix, mêmes reçus, mêmes crédits, même fidélité. Ce n'est pas une
+        version « démo » d'un côté et la vraie de l'autre.
+      </p>
+    </div>
+
+    <div class="plateformes">
+      <div class="plateforme" data-monter>
+        <span class="plateforme__fil" aria-hidden="true"></span>
+        <h3>Le poste Windows</h3>
+        <p>Pour l'officine qui a un comptoir et un ordinateur. C'est la même caisse, dessinée pour un
+        grand écran : le panier et l'encaissement côte à côte, et les listes qui respirent.</p>
+        <ul>
+          <li>Douchette USB et imprimante thermique 58 / 80 mm</li>
+          <li>Panier et encaissement côte à côte</li>
+          <li>Monnaie décomposée en billets et en pièces</li>
+          <li>Les archives de l'officine dans un fichier local</li>
+        </ul>
+      </div>
+      <div class="plateforme" data-monter data-rang="1">
+        <span class="plateforme__fil" aria-hidden="true"></span>
+        <h3>Le téléphone Android</h3>
+        <p>Pour l'officine qui vend avec un téléphone — ou pour le pharmacien qui veut encaisser en
+        salle. Le même logiciel, redessiné pour le pouce : une barre de gestes, des zones larges,
+        rien qui déborde.</p>
+        <ul>
+          <li>La <b>caméra</b> sert de douchette : on scanne le code de la boîte</li>
+          <li>L'imprimante thermique se branche en <b>Bluetooth</b></li>
+          <li>Le même catalogue, la même bibliothèque, les mêmes prix</li>
+          <li>Les mêmes fonctions, jusqu'aux réglages et aux archives</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:clamp(20px,3vw,32px);max-width:none;background:rgba(255,255,255,.8);border-left-color:var(--azur)">
+      <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--texte-doux)">
+        <b style="color:var(--encre);font-weight:600">À savoir avant de choisir : les deux versions ne se complètent pas.</b>
+        Elles ont les mêmes fonctions, mais chacune est complète chez elle : on travaille sur
+        <b>l'une ou sur l'autre</b>, et une licence vaut pour le poste ou pour le téléphone qu'elle
+        active. Une officine qui a les deux s'organise donc : une seule version tient les ventes et le
+        stock de l'officine, l'autre reste une caisse à part. C'est un choix à faire une fois, pas une
+        gymnastique à refaire chaque soir.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CE QUE LA CAISSE EMPORTE AVEC ELLE ─── -->
+<section class="section bande bande--2">
+  <div class="bande__decor" aria-hidden="true"><span class="bande__arc bande__arc--1"></span><span class="bande__arc bande__arc--2"></span><span class="bande__halo bande__halo--a"></span><span class="bande__points"></span></div>
+  <div class="section__page">
+    <div class="deux" style="margin-top:0">
+      <div class="phare" data-ligne>
+        <div class="phare__filet"></div>
+        <span class="etiquette" style="margin-bottom:14px">Avec la caisse</span>
+        <p class="phare__dit">Ce qui vient <i>avec l'encaissement.</i></p>
+      </div>
+      <p class="chapo" data-monter data-rang="1" style="align-self:end">
+        Ce sont des bonus, pas la raison d'acheter. Mais ils évitent d'ouvrir un deuxième cahier.
+      </p>
+    </div>
+    <div class="principes" style="margin-top:clamp(20px,3vw,34px)">
+      <div class="principe" data-monter><span class="principe__trait" aria-hidden="true" data-trait></span>
+        <h3>Stock, lots et péremption</h3>
+        <p>Une date de péremption par lot et par arrivage. Un filtre « péremption &lt; 3 mois », et
+        une boîte périmée qui ne peut pas être vendue.</p>
+      </div>
+      <div class="principe" data-monter data-rang="1"><span class="principe__trait" aria-hidden="true" data-trait></span>
+        <h3>Arrivages et bons d'entrée</h3>
+        <p>Ce qui a été payé au dépôt, le nombre de boîtes, le prix d'achat connu — ou marqué
+        « oublié », ce qui vaut mieux qu'un chiffre inventé.</p>
+      </div>
+      <div class="principe" data-monter data-rang="2"><span class="principe__trait" aria-hidden="true" data-trait></span>
+        <h3>Crédits et avances</h3>
+        <p>Une vente à crédit au nom du patient : ce qu'il a pris, ce qu'il a déjà avancé, ce
+        qu'il reste à récupérer.</p>
+      </div>
+      <div class="principe" data-monter data-rang="3"><span class="principe__trait" aria-hidden="true" data-trait></span>
+        <h3>Patients et fidélité</h3>
+        <p>Un numéro de téléphone suffit : les points se cumulent, et le badge fidèle s'attribue
+        au seuil que l'officine a fixé.</p>
+      </div>
+      <div class="principe" data-monter data-rang="4"><span class="principe__trait" aria-hidden="true" data-trait></span>
+        <h3>Dépenses et objectifs</h3>
+        <p>Courant ou frigo, transport, loyer : les charges du mois entrent dans le gain net, et
+        l'objectif du jour s'affiche.</p>
+      </div>
+      <div class="principe" data-monter data-rang="5"><span class="principe__trait" aria-hidden="true" data-trait></span>
+        <h3>Une caisse à former sans risque</h3>
+        <p>Un mode entraînement permet d'apprendre le poste à quelqu'un — biper, rendre la monnaie,
+        imprimer — sans qu'un seul chiffre de l'officine en soit faussé.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LA BIBLIOTHÈQUE DES MÉDICAMENTS ET LE SUIVI DE LOT ─── -->
+<section class="section bande bande--3" id="bibliotheque">
+  <div class="bande__decor" aria-hidden="true"><span class="bande__arc bande__arc--1"></span><span class="bande__arc bande__arc--2"></span><span class="bande__halo bande__halo--a"></span><span class="bande__points"></span></div>
+  <div class="section__page">
+    <div class="deux" style="margin-top:0">
+      <div class="phare" data-ligne>
+        <div class="phare__filet"></div>
+        <span class="etiquette" style="margin-bottom:14px">La bibliothèque</span>
+        <p class="phare__dit">Huit mille médicaments déjà là.<br><i>Vos prix, et rien que les vôtres.</i></p>
+      </div>
+      <p class="chapo" data-monter data-rang="1" style="align-self:end">
+        On nous demande souvent : « c'est quoi, cette bibliothèque ? » Ce n'est pas un catalogue de
+        vente. C'est un <strong>répertoire de médicaments</strong> livré avec le logiciel, pour
+        qu'une vendeuse n'ait plus jamais à taper « amoxicilline gélules 500 mg boîte de 12 » au
+        comptoir.
+      </p>
+    </div>
+
+    <div class="biblio" data-monter data-rang="1">
+      <div class="biblio__chiffre">
+        <b>8 167</b>
+        <span>médicaments dans la bibliothèque,<br>avec leur molécule, leur dosage et leur forme</span>
+      </div>
+      <div class="biblio__corps">
+        <h3>Deux lettres suffisent</h3>
+        <p>Au comptoir, on tape <b>« par »</b> : le paracétamol apparaît, avec sa molécule (DCI),
+        son dosage, sa forme et son conditionnement. On choisit la bonne ligne, le prix se pose une
+        fois, et le médicament devient <b>votre produit</b> — avec votre code-barres et votre prix
+        d'achat. La vendeuse n'a pas à connaître seize mille noms par cœur : elle tape deux lettres.</p>
+        <p>Chaque ligne dit aussi <b>d'où elle vient</b> : le registre des autorisations de mise sur
+        le marché, la liste nationale des médicaments essentiels, ou un ancien catalogue. Une ligne
+        que nous n'avons pas pu confirmer est marquée <b>« à confirmer en officine »</b> — le
+        pharmacien tranche, pas le logiciel.</p>
+      </div>
+    </div>
+
+    <div class="sources">
+      <div class="source" data-monter>
+        <span class="source__n">4 802</span>
+        <h3>Registre des AMM — ACOREP</h3>
+        <p>Le répertoire officiel des médicaments autorisés en RDC (arrêté publié le 4 février 2026,
+        355 pages, 6 303 lignes à la source). C'est le socle : chaque ligne de la bibliothèque qui
+        s'y trouve est <b>vérifiée</b>.</p>
+      </div>
+      <div class="source" data-monter data-rang="1">
+        <span class="source__n">2 680</span>
+        <h3>Liste nationale des médicaments essentiels</h3>
+        <p>La LNME de la RDC (révision octobre 2020, 136 pages). Elle donne la trame des molécules
+        et des formes attendues dans une officine — c'est ce que les écoles de pharmacie enseignent.</p>
+      </div>
+      <div class="source" data-monter data-rang="2">
+        <span class="source__n">685</span>
+        <h3>L'ancien catalogue, gardé sous surveillance</h3>
+        <p>Des lignes plus anciennes, conservées parce qu'elles servent au comptoir, mais
+        <b>toutes marquées « à confirmer »</b> : ni code-barres fabriqué, ni prix inventé.</p>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:clamp(20px,3vw,30px);max-width:none;background:rgba(255,255,255,.82);border-left-color:var(--azur)">
+      <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--texte-doux)">
+        <b style="color:var(--encre);font-weight:600">Ce que la bibliothèque ne fait pas :</b> elle ne
+        fixe aucun prix. Un médicament sans prix dans la bibliothèque s'affiche <b>« à saisir »</b> —
+        la case reste vide et le pharmacien la remplit. Une bibliothèque qui inventerait des prix
+        ferait vendre à perte sans que personne s'en aperçoive.
+        <b style="color:var(--encre);font-weight:600">7 031 lignes sont vérifiées</b> contre un
+        document cité, <b>1 136 restent à confirmer</b>, et <b>1 619</b> portent déjà un code-barres.
+      </p>
+    </div>
+
+    <!-- ── LE SUIVI DE LOT ── -->
+    <div class="deux" style="margin-top:clamp(34px,5vw,60px)">
+      <div class="phare" data-ligne>
+        <div class="phare__filet"></div>
+        <span class="etiquette" style="margin-bottom:14px">Le suivi de lot</span>
+        <p class="phare__dit">Ce qui périmera d'abord<br><i>sortira d'abord.</i></p>
+      </div>
+      <p class="chapo" data-monter data-rang="1" style="align-self:end">
+        Chaque arrivage est un <strong>lot</strong> : une quantité, un prix d'achat, une date de
+        péremption (mois et année), et sa provenance. Le logiciel s'en sert tout seul, sans qu'on
+        ait à y penser.
+      </p>
+    </div>
+
+    <div class="lots">
+      <div class="lot" data-monter><span class="lot__trait" aria-hidden="true" data-trait></span>
+        <h3>Le lot le plus proche de la péremption sort en premier</h3>
+        <p>À chaque vente, la caisse décrémente <b>le lot dont la péremption est la plus proche</b>
+        (FEFO : <i>first expired, first out</i>). C'est automatique et invisible : la vendeuse
+        vend, le logiciel choisit le bon lot. Un médicament sans lot — vendu à l'unité, ou repris
+        d'un ancien stock — n'est jamais touché.</p>
+      </div>
+      <div class="lot" data-monter data-rang="1"><span class="lot__trait" aria-hidden="true" data-trait></span>
+        <h3>Une boîte périmée ne peut pas être vendue</h3>
+        <p>Si la péremption du produit est dépassée, l'encaissement s'arrête et le dit :
+        <i>« Vente bloquée pour protéger le patient. »</i> Ce n'est pas un avertissement qu'on peut
+        ignorer — c'est un refus.</p>
+      </div>
+      <div class="lot" data-monter data-rang="2"><span class="lot__trait" aria-hidden="true" data-trait></span>
+        <h3>Ce qui expire dans trois mois, chiffré</h3>
+        <p>Le stock se filtre sur <b>« péremption &lt; 3 mois »</b> et affiche la valeur à écouler en
+        priorité : combien de boîtes, et combien de francs. C'est la question qu'on se pose devant
+        le frigo, pas dans un tableur.</p>
+      </div>
+      <div class="lot" data-monter data-rang="3"><span class="lot__trait" aria-hidden="true" data-trait></span>
+        <h3>Un rappel fabricant, en une recherche</h3>
+        <p>Chaque ligne vendue est rattachée à son lot. Le jour où un laboratoire retire un lot, on
+        retrouve <b>quelles ventes, quelles quantités, quels patients</b> — et on peut les rappeler.
+        Sans ce lien, un rappel ne se fait qu'au carnet et à la mémoire.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRIX ET ABONNEMENT ─── -->
+<section class="section bande bande--2" id="prix">
+  <div class="bande__decor" aria-hidden="true"><span class="bande__arc bande__arc--1"></span><span class="bande__arc bande__arc--2"></span><span class="bande__halo bande__halo--a"></span><span class="bande__points"></span></div>
+  <div class="section__page">
+    <div class="deux" style="margin-top:0">
+      <div class="phare" data-ligne>
+        <div class="phare__filet"></div>
+        <span class="etiquette" style="margin-bottom:14px">Prix et abonnement</span>
+        <p class="phare__dit">Quinze jours d'essai,<br><i>puis une clé.</i></p>
+      </div>
+      <p class="chapo" data-monter data-rang="1" style="align-self:end">
+        La caisse s'essaie <strong>complète et gratuitement pendant 15 jours</strong>, sans clé et
+        sans carte : l'essai n'a rien de bridé, il n'a pas de montre. Après, l'abonnement se règle
+        <strong>dans le logiciel</strong> — pas sur ce site.
+      </p>
+    </div>
+
+    <div class="tarifs">
+      <div class="tarif" data-monter>
+        <span class="tarif__fil" aria-hidden="true"></span>
+        <div class="tarif__nom">Mensuel</div>
+        <div class="tarif__prix">15,99 $ <small>/ mois</small></div>
+        <p class="tarif__dit">Sans engagement long : on paie un mois, on continue un mois.</p>
+        <ul class="tarif__liste">
+          <li>Toutes les fonctions de la caisse</li>
+          <li>Une clé = un poste, ou un téléphone</li>
+          <li>Windows ou Android</li>
+        </ul>
+      </div>
+      <div class="tarif tarif--phare" data-monter data-rang="1">
+        <span class="tarif__fil" aria-hidden="true"></span>
+        <div class="tarif__nom">Annuel — le plus choisi</div>
+        <div class="tarif__prix">148,99 $ <small>/ an</small></div>
+        <p class="tarif__dit"><b>Deux mois offerts</b> par rapport au mensuel : c'est la formule qui
+        coûte le moins cher à l'année.</p>
+        <ul class="tarif__liste">
+          <li>Tout le mensuel, sur douze mois</li>
+          <li>Une clé = un poste, ou un téléphone</li>
+          <li>Mises à jour de l'année comprises</li>
+        </ul>
+      </div>
+      <div class="tarif" data-monter data-rang="2">
+        <span class="tarif__fil" aria-hidden="true"></span>
+        <div class="tarif__nom">Offre de lancement</div>
+        <div class="tarif__prix">99,99 $ <small>/ an</small></div>
+        <p class="tarif__dit"><b>Verrouillée à vie</b>, pour les <b>20 premières officines</b> :
+        le tarif ne bouge plus, même quand les prix changent.</p>
+        <ul class="tarif__liste">
+          <li>Douze mois au prix de lancement</li>
+          <li>Le tarif reste acquis les années suivantes</li>
+          <li>Limitée aux 20 premières officines</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tarifs__note" data-monter data-rang="3">
+      <p><b>Le paiement se fait dans le logiciel, jamais sur ce site.</b> Le site ne demande ni
+      carte bancaire, ni Mobile Money, et n'encaisse rien. Voilà comment ça se passe, en cinq gestes,
+      quand l'essai de 15 jours est terminé :</p>
+      <ol class="tarifs__etapes">
+        <li>L'écran de licence s'ouvre dans PharmaCaisse POS : « votre essai est terminé », avec les
+        deux offres.</li>
+        <li>Le logiciel affiche le <b>code appareil</b> de ce poste (ou de ce téléphone) — c'est lui
+        qui fera la clé.</li>
+        <li>Vous choisissez l'offre (mensuelle ou annuelle) et vous réglez par le moyen indiqué
+        dans le logiciel ; vous gardez la capture du message de transaction.</li>
+        <li>Vous recevez une clé, et vous la collez dans le logiciel : <i>« J'ai reçu ma clé » →
+        Activer la licence</i>.</li>
+        <li>La caisse se réactive immédiatement — et vos ventes, votre stock et vos patients n'ont
+        pas bougé d'un octet.</li>
+      </ol>
+      <p style="margin-top:12px">Pas de prélèvement automatique, pas de reconduction cachée : la clé
+      porte une date, et rien ne s'arrête sans vous. Une question sur les tarifs ? Écrivez-nous ou
+      appelez sur WhatsApp — <a href="contact.html" style="color:var(--azur-700)">nos coordonnées sont ici</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TÉLÉCHARGER ─── -->
+<section class="section bande bande--3" id="telecharger">
+  <div class="bande__decor" aria-hidden="true"><span class="bande__arc bande__arc--1"></span><span class="bande__arc bande__arc--2"></span><span class="bande__halo bande__halo--a"></span><span class="bande__points"></span></div>
+  <div class="section__page deux">
+    <div>
+      <div class="phare" data-ligne>
+        <div class="phare__filet"></div>
+        <span class="etiquette" style="margin-bottom:14px">Télécharger</span>
+        <p class="phare__dit">Ce qu'il faut <i>pour l'installer.</i></p>
+      </div>
+      <p class="chapo" data-monter data-rang="1" style="margin-top:22px">
+        Choisissez votre camp : le poste du comptoir, ou le téléphone. Les deux versions font la même
+        chose — la différence est dans le dessin, pas dans les fonctions. Version, taille et empreinte
+        SHA-256 sont publiées avec chaque fichier : vous pouvez vérifier que le programme reçu est
+        bien celui que nous avons fabriqué.
+      </p>
+      <dl class="coord" style="margin-top:clamp(22px,3vw,34px)" data-monter data-rang="2">
+        <div class="coord__ligne"><dt>Poste Windows</dt><dd>Windows 10 / 11 · 64 bits</dd></div>
+        <div class="coord__ligne"><dt>Téléphone</dt><dd>Android 8 et plus</dd></div>
+        <div class="coord__ligne"><dt>Comptoir</dt><dd>Douchette USB 2D, ou la caméra du téléphone</dd></div>
+        <div class="coord__ligne"><dt>Imprimante</dt><dd>Thermique 58 ou 80 mm, USB · Bluetooth sur téléphone · PDF sinon</dd></div>
+        <div class="coord__ligne"><dt>Connexion</dt><dd>Aucune requise, ni pour vendre, ni pour installer</dd></div>
+        <div class="coord__ligne"><dt>Licence</dt><dd>Par code appareil · conditions sur demande écrite</dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="tele">
+        <div class="tele__item" data-tele="pharmacaisse:windows">
+  <div>
+    <div class="tele__nom">Poste Windows</div>
+    <p class="tele__dit">L'installateur de la caisse pour le comptoir, ou la version sans installation à poser sur une clé USB.</p>
+    <div class="tele__pied"><span>Windows 10 / 11</span><span>Notice incluse</span></div>
+    <div class="tele__pied" data-tele-sha hidden>Empreinte SHA-256 <code>—</code></div>
+    <div style="margin-top:12px"><span class="jauge-etat" data-tele-etat><i></i>Dépôt en cours</span></div>
+  </div>
+  <div class="tele__action" data-tele-actions></div>
+</div>
+        <div class="tele__item" data-tele="pharmacaisse:android">
+  <div>
+    <div class="tele__nom">Téléphone Android</div>
+    <p class="tele__dit">La même caisse dans la poche : la caméra sert de douchette, l'imprimante passe en Bluetooth, le catalogue et les prix sont les mêmes.</p>
+    <div class="tele__pied"><span>Android 8 et plus</span><span>Sans connexion</span></div>
+    <div class="tele__pied" data-tele-sha hidden>Empreinte SHA-256 <code>—</code></div>
+    <div style="margin-top:12px"><span class="jauge-etat" data-tele-etat><i></i>Dépôt en cours</span></div>
+  </div>
+  <div class="tele__action" data-tele-actions></div>
+</div>
+      </div>
+      <p style="margin-top:18px;font-size:12.5px"><strong>Bientôt disponible</strong> signifie
+      qu'aucun fichier n'est encore publié pour ce format. Aucun lien ne mène ailleurs. Dès qu'un
+      fichier paraît, le bouton apparaît ici, avec sa version, sa taille et son empreinte — puis nos
+      coordonnées WhatsApp vous l'envoient sur demande.</p>
+    </div>
+  </div>
+
+  <div class="section__page">
+    <div class="suite">
+      <a class="suite__lien" href="dd-spirity.html"><span><small>L'autre logiciel</small>D.D- Spirity</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></span></a>
+      <a class="bouton bouton--ligne" href="contact.html">Demander une démonstration</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="pied">
+  <div class="pied__inner">
+    <span>© <span id="annee">2026</span> Montherik Software · Kinshasa, RDC</span>
+    <span class="pied__liens">
+      <a href="#ecrans">Les écrans</a>
+      <a href="#peripheriques">Douchette et imprimante</a>
+      <a href="#bibliotheque">La bibliothèque</a>
+      <a href="#prix">Prix et essai</a>
+      <a href="#telecharger">Télécharger</a>
+    </span>
+  </div>
+  <div class="pied__inner" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--filet)">
+    <span class="pied__liens">
+      <a href="index.html#entreprise">Notre entreprise</a>
+      <a href="index.html#creations">Nos créations</a>
+      <a href="dd-spirity.html">D.D- Spirity</a>
+      <a href="https://spiralee1.github.io/montherik-partner/">Programme partenaires</a>
+    </span>
+    <span class="pied__liens">
+      <a href="contact.html">Contact · WhatsApp +243 983 009 563</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/js/telechargements.js"></script>
+<script src="assets/js/site.js"></script>
+<script>document.getElementById('annee').textContent = new Date().getFullYear();</script>
+</body>
+</html>
