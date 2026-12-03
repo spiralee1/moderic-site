@@ -31,6 +31,11 @@ window.PHARMACAISSE_VERSIONS = {
     nom: 'PharmaCaisse POS',
     editeur: 'Montherik Software',
     paquet: 'com.montherik.pharmacaisse',
+    /* Une seule version à l'écran. Le client : « les anciennes versions peuvent
+       être source de complication pour l'utilisateur ». On garde la trace des
+       fichiers publiés dans les listes ci-dessous — rien ne se perd — mais la page
+       ne montre QUE la version courante. Passer à true les réafficherait toutes. */
+    afficherAnciennes: false,
     depot: 'https://github.com/kisalu-service/pharmacaisse-telechargements',
     page: 'pharmacaisse-pos.html'
   },

@@ -45,6 +45,12 @@
       return Object.assign({}, v, { prete: !!v.url });
     });
   }
+  /* Ce que la page montre : la version courante seule, sauf si l'on décide un jour
+     de nouveau d'afficher tout l'historique (application.afficherAnciennes). */
+  function versionsAffichees(plateforme) {
+    var l = versionsDe(plateforme);
+    return (V.application && V.application.afficherAnciennes) ? l : l.slice(0, 1);
+  }
   function estPrete(plateforme) {
     return versionsDe(plateforme).some(function (v) { return v.prete; });
   }
@@ -63,12 +69,12 @@
       if (!porte) return;
       var pied = $('[data-porte-pied="' + p + '"]');
       var coin = $('[data-porte-coin="' + p + '"]');
-      var l = versionsDe(p);
+      var l = versionsAffichees(p);
       var dispo = estPrete(p);
       if (dispo) {
         porte.removeAttribute('aria-disabled');
         var v0 = l.filter(function (v) { return v.prete; })[0] || l[0];
-        if (pied) { pied.className = 'tele-porte__pied'; pied.textContent = 'V' + v0.version + (v0.taille ? ' · ' + v0.taille : '') + (l.filter(function (v) { return v.prete; }).length > 1 ? ' · ' + l.filter(function (v) { return v.prete; }).length + ' versions' : ''); }
+        if (pied) { pied.className = 'tele-porte__pied'; pied.textContent = 'V' + v0.version + (v0.taille ? ' · ' + v0.taille : ''); }
         if (coin) coin.hidden = true;
       } else {
         porte.setAttribute('aria-disabled', 'true');
@@ -80,7 +86,7 @@
 
   /* ═══ l'étape 2 : la liste des fichiers d'une plateforme ═══ */
   function peindreFichiers(plateforme) {
-    var l = versionsDe(plateforme);
+    var l = versionsAffichees(plateforme);
     if (!retenuNom || !zoneFichiers) return;
     retenuNom.textContent = 'PharmaCaisse POS — ' + NOMS[plateforme];
 
@@ -96,10 +102,10 @@
 
     var v0 = l[0];
     var pretes = l.filter(function (v) { return v.prete; }).length;
+    /* une seule version : on ne parle ni de « versions disponibles » ni de choix */
     retenuDit.innerHTML = 'Version <b>' + v0.version + '</b>' + (v0.taille ? ' · ' + v0.taille : '') +
       (dateLisible(v0.date) ? ' · publiée le ' + dateLisible(v0.date) : '') +
-      (v0.prete ? '' : ' · fichier attendu') +
-      (pretes > 1 ? ' · ' + pretes + ' versions téléchargeables' : '');
+      (v0.prete ? '' : ' · fichier attendu');
     noteAttente.hidden = pretes > 0;
     noteAttente.innerHTML = pretes > 0 ? '' :
       'Le fichier de cette plateforme n’est pas encore déposé. Aucun lien ne mène ailleurs, et rien ' +
