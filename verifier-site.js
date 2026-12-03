@@ -156,8 +156,8 @@ pages.filter(f => f !== '404.html').forEach(f => {
   const mots = texte.split(/\s+/).filter(w => w.length > 2).length;
   ok('texte utile sans JavaScript (' + f + ' : ' + mots + ' mots)', mots > 120);
 });
-ok('la page contact et les mentions disent que rien ne part vers un serveur',
-  /rien ne part|aucune donnée personnelle/i.test(lire('contact.html') + lire('mentions-legales.html')));
+ok('la page contact dit que rien ne part vers un serveur',
+  /rien ne part/i.test(lire('contact.html')));
 ok('les mentions légales ne fabriquent pas de numéro d’immatriculation', /à compléter par l'éditeur/.test(lire('mentions-legales.html')));
 
 /* ── 11. l'identité ── */
@@ -218,12 +218,20 @@ ok('aucune promesse de fonctionnalité future sur les pages produit',
    d'autres — et pour qu'on ne puisse pas ajouter un bouton de paiement sans le voir. » */
 (function prix() {
   const pharmacaisse = lire('pharmacaisse-pos.html'), dd = lire('dd-spirity.html'), terrain = lire('dd-spirity-terrain.html');
-  /* PharmaCaisse POS — les trois montants approuvés du logiciel */
-  ok('la page PharmaCaisse POS donne le prix mensuel (15,99 $)', /15,99\s*\$/ .test(pharmacaisse));
-  ok('la page PharmaCaisse POS donne le prix annuel (148,99 $)', /148,99\s*\$/.test(pharmacaisse));
-  ok('la page PharmaCaisse POS donne l’offre de lancement (99,99 $/an, 20 premières officines)',
+  /* PharmaCaisse POS — la grille de la 4.0.5 : standard 19,99 / 199,99, partenaire
+     14,99 / 149,99, offre de lancement 99,99 pour les 20 premières pharmacies. */
+  ok('la page PharmaCaisse POS donne le prix standard mensuel (19,99 $)', /19,99\s*\$/.test(pharmacaisse));
+  ok('la page PharmaCaisse POS donne le prix standard annuel (199,99 $)', /199,99\s*\$/.test(pharmacaisse));
+  ok('la page PharmaCaisse POS donne le tarif partenaire (14,99 $ / 149,99 $)',
+    /14,99\s*\$/.test(pharmacaisse) && /149,99\s*\$/.test(pharmacaisse));
+  ok('la page PharmaCaisse POS dit que le code partenaire se saisit dans le logiciel',
+    /code de r[ée]f[ée]rencement partenaire/i.test(pharmacaisse) && /Sans code, l'offre standard/i.test(pharmacaisse));
+  ok('la page PharmaCaisse POS donne l’offre de lancement (99,99 $/an, 20 premières pharmacies)',
     /99,99\s*\$/.test(pharmacaisse) && /20 premi/i.test(pharmacaisse));
-  ok('la page PharmaCaisse POS dit l’essai de 15 jours', /15 jours/.test(pharmacaisse));
+  ok('la page PharmaCaisse POS dit que l’offre de lancement est attribuée par Montherik et non cumulable',
+    /non cumulable/i.test(pharmacaisse) && /attribu[ée]e par Montherik Software/i.test(pharmacaisse));
+  ok('la page PharmaCaisse POS dit l’essai de 30 jours', /30 jours/.test(pharmacaisse));
+  ok('aucune page n’annonce plus l’ancien essai de 15 jours', !/15 jours/.test(pharmacaisse));
   /* D.D- Spirity — les deux formules du poste */
   ok('la page D.D- Spirity donne le prix trimestriel (89,99 $)', /89,99\s*\$/.test(dd));
   ok('la page D.D- Spirity donne le prix annuel (299,99 $)', /299,99\s*\$/.test(dd));

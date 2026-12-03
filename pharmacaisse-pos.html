@@ -602,20 +602,22 @@
       <div class="phare" data-ligne>
         <div class="phare__filet"></div>
         <span class="etiquette" style="margin-bottom:14px">Prix et abonnement</span>
-        <p class="phare__dit">Quinze jours d'essai,<br><i>puis une clé.</i></p>
+        <p class="phare__dit">Trente jours d'essai.<br><i>Puis une clé, et un prix clair.</i></p>
       </div>
       <p class="chapo" data-monter data-rang="1" style="align-self:end">
-        La caisse s'essaie <strong>complète et gratuitement pendant 15 jours</strong>, sans clé et
+        La caisse s'essaie <strong>complète et gratuitement pendant 30 jours</strong>, sans clé et
         sans carte : l'essai n'a rien de bridé, il n'a pas de montre. Après, l'abonnement se règle
-        <strong>dans le logiciel</strong> — pas sur ce site.
+        <strong>dans le logiciel</strong> — pas sur ce site. Trois prix, deux grilles, et un code qui
+        change tout : le vôtre.
       </p>
     </div>
 
-    <div class="tarifs">
-      <div class="tarif" data-monter>
+    <h2 class="tarifs__palier" data-monter style="margin-top:clamp(24px,3.4vw,38px)">Tarif standard<small>Sans code de référencement</small></h2>
+    <div class="tarifs tarifs--deux">
+      <div class="tarif tarif--phare" data-monter>
         <span class="tarif__fil" aria-hidden="true"></span>
-        <div class="tarif__nom">Mensuel</div>
-        <div class="tarif__prix">15,99 $ <small>/ mois</small></div>
+        <div class="tarif__nom">Abonnement mensuel</div>
+        <div class="tarif__prix">19,99 $ <small>/ mois</small></div>
         <p class="tarif__dit">Sans engagement long : on paie un mois, on continue un mois.</p>
         <ul class="tarif__liste">
           <li>Toutes les fonctions de la caisse</li>
@@ -623,47 +625,92 @@
           <li>Windows ou Android</li>
         </ul>
       </div>
-      <div class="tarif tarif--phare" data-monter data-rang="1">
+      <div class="tarif" data-monter data-rang="1">
         <span class="tarif__fil" aria-hidden="true"></span>
-        <div class="tarif__nom">Annuel — le plus choisi</div>
-        <div class="tarif__prix">148,99 $ <small>/ an</small></div>
-        <p class="tarif__dit"><b>Deux mois offerts</b> par rapport au mensuel : c'est la formule qui
-        coûte le moins cher à l'année.</p>
+        <div class="tarif__nom">Abonnement annuel</div>
+        <div class="tarif__prix">199,99 $ <small>/ an</small></div>
+        <p class="tarif__dit">Douze mois payés d'un coup, et <b>deux mois offerts</b> par rapport au
+        mensuel.</p>
         <ul class="tarif__liste">
           <li>Tout le mensuel, sur douze mois</li>
-          <li>Une clé = un poste, ou un téléphone</li>
           <li>Mises à jour de l'année comprises</li>
+          <li>Une clé = un poste, ou un téléphone</li>
         </ul>
       </div>
-      <div class="tarif" data-monter data-rang="2">
+    </div>
+
+    <h2 class="tarifs__palier" data-monter style="margin-top:clamp(30px,4vw,46px)">Tarif partenaire<small>Avec un code de référencement partenaire</small></h2>
+    <div class="tarifs tarifs--deux">
+      <div class="tarif" data-monter>
         <span class="tarif__fil" aria-hidden="true"></span>
-        <div class="tarif__nom">Offre de lancement</div>
-        <div class="tarif__prix">99,99 $ <small>/ an</small></div>
-        <p class="tarif__dit"><b>Verrouillée à vie</b>, pour les <b>20 premières officines</b> :
-        le tarif ne bouge plus, même quand les prix changent.</p>
+        <div class="tarif__nom">Abonnement mensuel</div>
+        <div class="tarif__prix">14,99 $ <small>/ mois</small></div>
+        <p class="tarif__dit"><b>5 $ de moins</b> chaque mois, parce qu'un partenaire vous a
+        recommandé la caisse.</p>
         <ul class="tarif__liste">
-          <li>Douze mois au prix de lancement</li>
-          <li>Le tarif reste acquis les années suivantes</li>
-          <li>Limitée aux 20 premières officines</li>
+          <li>Les mêmes fonctions, au même poste</li>
+          <li>Saisi une fois, dans la carte du partenaire</li>
+          <li>Le code partenaire n'est pas la clé de licence</li>
         </ul>
+      </div>
+      <div class="tarif" data-monter data-rang="1">
+        <span class="tarif__fil" aria-hidden="true"></span>
+        <div class="tarif__nom">Abonnement annuel</div>
+        <div class="tarif__prix">149,99 $ <small>/ an</small></div>
+        <p class="tarif__dit"><b>50 $ de moins</b> que le tarif standard, sur douze mois.</p>
+        <ul class="tarif__liste">
+          <li>Tout le mensuel, sur douze mois</li>
+          <li>Mises à jour de l'année comprises</li>
+          <li>Réservé aux pharmacies qui ont un code</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tarifs__note" data-monter data-rang="2" style="margin-top:clamp(18px,2.6vw,26px)">
+      <p><b>Pour en bénéficier, saisissez votre code de référencement partenaire dans la carte du
+      partenaire</b> — dans le logiciel, à l'étape du code. Sans code, l'offre standard s'applique :
+      19,99 $ par mois ou 199,99 $ par an.</p>
+    </div>
+
+    <h2 class="tarifs__palier" data-monter style="margin-top:clamp(30px,4vw,46px)">Offre de lancement<small>Douze mois, pour les 20 premières pharmacies</small></h2>
+    <div class="tarifs tarifs--une">
+      <div class="tarif tarif--phare" data-monter>
+        <span class="tarif__fil" aria-hidden="true"></span>
+        <div class="tarif__nom">12 mois</div>
+        <div class="tarif__prix">99,99 $ <small>/ an</small></div>
+        <p class="tarif__dit"><b>Réservée aux 20 premières pharmacies</b>, avec ou sans code
+        partenaire, et <b>non cumulable</b> avec le tarif partenaire.</p>
+        <ul class="tarif__liste">
+          <li>Douze mois pour le prix d'environ six</li>
+          <li>Avec ou sans code partenaire</li>
+          <li>Attribuée par Montherik Software, sur demande WhatsApp</li>
+        </ul>
+      </div>
+      <div class="tarifs__note" style="margin-top:0">
+        <p><b>Elle est attribuée par Montherik Software.</b> L'application travaille <b>hors
+        ligne</b> : elle ne peut pas vérifier elle-même combien de places restent. Demandez-la par
+        WhatsApp — <a href="contact.html" style="color:var(--azur-700)">nos coordonnées sont ici</a> —
+        et nos services vous la confirment. Tant qu'elle n'est pas confirmée, c'est le tarif standard
+        ou le tarif partenaire qui s'applique.</p>
       </div>
     </div>
 
     <div class="tarifs__note" data-monter data-rang="3">
       <p><b>Le paiement se fait dans le logiciel, jamais sur ce site.</b> Le site ne demande ni
       carte bancaire, ni Mobile Money, et n'encaisse rien. Voilà comment ça se passe, en cinq gestes,
-      quand l'essai de 15 jours est terminé :</p>
+      quand l'essai de 30 jours est terminé :</p>
       <ol class="tarifs__etapes">
         <li>L'écran de licence s'ouvre dans PharmaCaisse POS : « votre essai est terminé », avec les
-        deux offres.</li>
+        offres et votre tarif.</li>
         <li>Le logiciel affiche le <b>code appareil</b> de ce poste (ou de ce téléphone) — c'est lui
         qui fera la clé.</li>
-        <li>Vous choisissez l'offre (mensuelle ou annuelle) et vous réglez par le moyen indiqué
-        dans le logiciel ; vous gardez la capture du message de transaction.</li>
-        <li>Vous recevez une clé, et vous la collez dans le logiciel : <i>« J'ai reçu ma clé » →
-        Activer la licence</i>.</li>
-        <li>La caisse se réactive immédiatement — et vos ventes, votre stock et vos patients n'ont
-        pas bougé d'un octet.</li>
+        <li>Vous avez un code partenaire ? Vous le saisissez : le logiciel applique alors le tarif
+        partenaire. Sans code, c'est le tarif standard.</li>
+        <li>Vous réglez par le moyen indiqué dans le logiciel, et vous gardez la capture du message de
+        transaction.</li>
+        <li>Vous recevez une clé, et vous la collez : <i>« J'ai reçu ma clé » → Activer la
+        licence</i>. La caisse se réactive immédiatement — vos ventes, votre stock et vos patients
+        n'ont pas bougé d'un octet.</li>
       </ol>
       <p style="margin-top:12px">Pas de prélèvement automatique, pas de reconduction cachée : la clé
       porte une date, et rien ne s'arrête sans vous. Une question sur les tarifs ? Écrivez-nous ou
@@ -841,7 +888,6 @@
     </span>
     <span class="pied__liens">
       <a href="contact.html">Contact · WhatsApp +243 983 009 563</a>
-      <a href="mentions-legales.html">Mentions légales</a>
     </span>
   </div>
 </footer>

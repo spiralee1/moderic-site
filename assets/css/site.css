@@ -1116,6 +1116,16 @@ h2.phare__dit { margin:0 }
   width:18px; height:18px; border-radius:50%; display:grid; place-items:center; font-size:10.5px;
   font-weight:800; color:#FFF; background:var(--azur) }
 @media (max-width:900px) { .tarifs { grid-template-columns:minmax(0,1fr) } }
+/* les deux grilles de prix de PharmaCaisse POS : le standard et le partenaire sont à deux
+   formules, l'offre de lancement est seule avec son explication à côté. */
+.tarifs--deux { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.tarifs--une { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start }
+@media (max-width:900px) { .tarifs--deux, .tarifs--une { grid-template-columns:minmax(0,1fr) } }
+/* le titre d'un palier de prix : même dessin que les titres d'écrans, plus discret */
+.tarifs__palier { font-family:var(--voix); font-size:clamp(20px,2.2vw,27px); line-height:1.14;
+  letter-spacing:-.02em; color:var(--encre); margin-top:clamp(28px,3.8vw,44px) }
+.tarifs__palier small { display:block; font-family:var(--lecture); font-size:12.5px;
+  letter-spacing:.02em; color:var(--texte-doux); margin-top:6px }
 /* la vignette de D.D- Spirity : la maquette du poste Windows est en 3840 × 2200, donc très
    large ; dans une vignette de 190 px elle devient une bande de 109 px. On la recadre sur la
    partie utile (l'écran et le comptoir), sans déformer. */
