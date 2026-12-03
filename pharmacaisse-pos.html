@@ -730,10 +730,11 @@
         <p class="phare__dit">Ce qu'il faut <i>pour l'installer.</i></p>
       </div>
       <p class="chapo" data-monter data-rang="1" style="margin-top:22px">
-        Choisissez votre camp : le poste du comptoir, ou le téléphone. Les deux versions font la même
-        chose — la différence est dans le dessin, pas dans les fonctions. Version, taille et empreinte
-        SHA-256 sont publiées avec chaque fichier : vous pouvez vérifier que le programme reçu est
-        bien celui que nous avons fabriqué.
+        La version <b>Android</b> est disponible ; la version <b>Windows</b> n'est pas encore
+        publiée. Les deux font la même chose — la différence est dans le dessin, pas dans les
+        fonctions. La fiche de téléchargement donne la version, la taille et l'empreinte SHA-256 de
+        chaque fichier : vous pouvez vérifier que le programme reçu est bien celui que nous avons
+        fabriqué.
       </p>
       <dl class="coord" style="margin-top:clamp(22px,3vw,34px)" data-monter data-rang="2">
         <div class="coord__ligne"><dt>Poste Windows</dt><dd>Windows 10 / 11 · 64 bits</dd></div>
@@ -746,31 +747,34 @@
     </div>
     <div>
       <div class="tele">
-        <div class="tele__item" data-tele="pharmacaisse:windows">
-  <div>
-    <div class="tele__nom">Poste Windows</div>
-    <p class="tele__dit">L'installateur de la caisse pour le comptoir, ou la version sans installation à poser sur une clé USB.</p>
-    <div class="tele__pied"><span>Windows 10 / 11</span><span>Notice incluse</span></div>
-    <div class="tele__pied" data-tele-sha hidden>Empreinte SHA-256 <code>—</code></div>
-    <div style="margin-top:12px"><span class="jauge-etat" data-tele-etat><i></i>Dépôt en cours</span></div>
-  </div>
-  <div class="tele__action" data-tele-actions></div>
-</div>
-        <div class="tele__item" data-tele="pharmacaisse:android">
+        <div class="tele__item">
   <div>
     <div class="tele__nom">Téléphone Android</div>
-    <p class="tele__dit">La même caisse dans la poche : la caméra sert de douchette, l'imprimante passe en Bluetooth, le catalogue et les prix sont les mêmes.</p>
-    <div class="tele__pied"><span>Android 8 et plus</span><span>Sans connexion</span></div>
-    <div class="tele__pied" data-tele-sha hidden>Empreinte SHA-256 <code>—</code></div>
-    <div style="margin-top:12px"><span class="jauge-etat" data-tele-etat><i></i>Dépôt en cours</span></div>
+    <p class="tele__dit">La même caisse dans la poche : la caméra sert de douchette, l'imprimante passe en Bluetooth, le catalogue et les prix sont les mêmes. Version 4.0.10.</p>
+    <div class="tele__pied"><span>Android 8 et plus</span><span>Sans connexion</span><span>Sans compte</span></div>
+    <div style="margin-top:12px"><span class="jauge-etat jauge-etat--pret"><i></i>Disponible</span></div>
   </div>
-  <div class="tele__action" data-tele-actions></div>
+  <div class="tele__action">
+    <a class="bouton bouton--plein" href="telecharger.html?plateforme=android">Choisir ma version <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 11L12 15.5 16.5 11M5 19h14"/></svg></a>
+  </div>
+</div>
+        <div class="tele__item">
+  <div>
+    <div class="tele__nom">Poste Windows</div>
+    <p class="tele__dit">L'installateur du comptoir — douchette USB, imprimante 58 / 80 mm, panier et encaissement côte à côte. Il est en préparation : aucun fichier n'est publié, et aucun lien ne mène ailleurs.</p>
+    <div class="tele__pied"><span>Windows 10 / 11 · 64 bits</span><span>Notice incluse</span></div>
+    <div style="margin-top:12px"><span class="jauge-etat"><i></i>Indisponible pour le moment</span></div>
+  </div>
+  <div class="tele__action">
+    <span class="bouton bouton--attente" role="status"><span>Indisponible</span></span>
+  </div>
 </div>
       </div>
-      <p style="margin-top:18px;font-size:12.5px"><strong>Bientôt disponible</strong> signifie
-      qu'aucun fichier n'est encore publié pour ce format. Aucun lien ne mène ailleurs. Dès qu'un
-      fichier paraît, le bouton apparaît ici, avec sa version, sa taille et son empreinte — puis nos
-      coordonnées WhatsApp vous l'envoient sur demande.</p>
+      <p style="margin-top:18px;font-size:12.5px"><strong>Indisponible</strong> veut dire exactement
+      cela : la version Windows n'est pas encore publiée, et aucun lien ne mène ailleurs. La page
+      <a href="telecharger.html" style="color:var(--azur-700)">Télécharger</a> porte les deux
+      plateformes : la version Android y est servie, la version Windows y apparaîtra le jour de sa
+      publication, avec sa taille et son empreinte.</p>
     </div>
   </div>
 

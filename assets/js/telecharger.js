@@ -35,9 +35,18 @@
     return (j === 1 ? '1er' : j) + ' ' + MOIS[parseInt(m[2], 10) - 1] + ' ' + m[1];
   }
 
+  /* une version déclarée mais pas encore déposée n'a pas d'url : elle compte
+     quand même — c'est elle qui porte le numéro courant — mais elle ne propose
+     pas de lien. `prete` dit si le fichier est disponible. */
   function versionsDe(plateforme) {
     var l = V[plateforme];
-    return Array.isArray(l) ? l.filter(function (v) { return v && v.url && !v.retiree; }) : [];
+    if (!Array.isArray(l)) return [];
+    return l.filter(function (v) { return v && v.version && !v.retiree; }).map(function (v) {
+      return Object.assign({}, v, { prete: !!v.url });
+    });
+  }
+  function estPrete(plateforme) {
+    return versionsDe(plateforme).some(function (v) { return v.prete; });
   }
 
   /* — les éléments de la page — */
@@ -55,15 +64,16 @@
       var pied = $('[data-porte-pied="' + p + '"]');
       var coin = $('[data-porte-coin="' + p + '"]');
       var l = versionsDe(p);
-      if (l.length) {
+      var dispo = estPrete(p);
+      if (dispo) {
         porte.removeAttribute('aria-disabled');
-        porte.removeAttribute('disabled');
-        if (pied) { pied.className = 'tele-porte__pied'; pied.textContent = 'V' + l[0].version + (l[0].taille ? ' · ' + l[0].taille : '') + (l.length > 1 ? ' · ' + l.length + ' versions' : ''); }
+        var v0 = l.filter(function (v) { return v.prete; })[0] || l[0];
+        if (pied) { pied.className = 'tele-porte__pied'; pied.textContent = 'V' + v0.version + (v0.taille ? ' · ' + v0.taille : '') + (l.filter(function (v) { return v.prete; }).length > 1 ? ' · ' + l.filter(function (v) { return v.prete; }).length + ' versions' : ''); }
         if (coin) coin.hidden = true;
       } else {
         porte.setAttribute('aria-disabled', 'true');
-        if (pied) { pied.className = 'tele-porte__pied tele-porte__pied--attente'; pied.textContent = 'Dépôt en cours'; }
-        if (coin) coin.hidden = false;
+        if (pied) { pied.className = 'tele-porte__pied tele-porte__pied--attente'; pied.textContent = 'Indisponible pour le moment'; }
+        if (coin) { coin.hidden = false; coin.textContent = 'Indisponible'; }
       }
     });
   }
@@ -85,14 +95,23 @@
     }
 
     var v0 = l[0];
+    var pretes = l.filter(function (v) { return v.prete; }).length;
     retenuDit.innerHTML = 'Version <b>' + v0.version + '</b>' + (v0.taille ? ' · ' + v0.taille : '') +
       (dateLisible(v0.date) ? ' · publiée le ' + dateLisible(v0.date) : '') +
-      (l.length > 1 ? ' · ' + l.length + ' versions disponibles' : '');
-    noteAttente.hidden = true;
-    noteAttente.innerHTML = '';
+      (v0.prete ? '' : ' · fichier attendu') +
+      (pretes > 1 ? ' · ' + pretes + ' versions téléchargeables' : '');
+    noteAttente.hidden = pretes > 0;
+    noteAttente.innerHTML = pretes > 0 ? '' :
+      'Le fichier de cette plateforme n’est pas encore déposé. Aucun lien ne mène ailleurs, et rien ' +
+      'ne se télécharge à moitié : la page se remplira le jour de la publication.';
 
     zoneFichiers.innerHTML = l.map(function (v, i) {
       var courante = i === 0;
+      var action = v.prete
+        ? '<a class="bouton ' + (courante ? 'bouton--plein' : 'bouton--ligne') + '" href="' + v.url + '" rel="noopener">' +
+            'Télécharger' + (v.taille ? ' · ' + v.taille : '') +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11L12 15.5 16.5 11M5 19h14"/></svg></a>'
+        : '<span class="bouton bouton--attente" role="status"><span>Lien à venir</span></span>';
       var sha = v.sha256
         ? '<div class="tele-ligne__sha">SHA-256 <code>' + v.sha256 + '</code></div>'
         : '';
@@ -106,25 +125,19 @@
               (v.note ? v.note + ' ' : '') +
               (v.taille ? v.taille : '') +
               (dateLisible(v.date) ? (v.taille ? ' · ' : '') + 'publiée le ' + dateLisible(v.date) : '') +
+              (!v.prete && v.attendu ? (v.taille || v.note ? ' ' : '') + v.attendu : '') +
             '</div>' +
             sha +
           '</div>' +
-          '<div class="tele-ligne__action">' +
-            '<a class="bouton ' + (courante ? 'bouton--plein' : 'bouton--ligne') + '" ' +
-               'href="' + v.url + '" rel="noopener">' +
-              'Télécharger' + (v.taille ? ' · ' + v.taille : '') +
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
-              'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-              '<path d="M12 4v11M7.5 11L12 15.5 16.5 11M5 19h14"/></svg>' +
-            '</a>' +
-          '</div>' +
+          '<div class="tele-ligne__action">' + action + '</div>' +
         '</div>';
     }).join('');
 
     /* la fiche d'informations suit la version retenue */
     var t = $('[data-info-taille]'), d = $('[data-info-date]');
-    if (t && v0.taille) t.innerHTML = v0.taille + '<small>application complète, bibliothèque comprise</small>';
-    if (d && dateLisible(v0.date)) d.textContent = dateLisible(v0.date);
+    if (t) t.innerHTML = (v0.taille || 'à préciser')
+      + '<small>' + (v0.taille ? 'application complète, bibliothèque comprise' : 'communiquée à la publication') + '</small>';
+    if (d) d.textContent = dateLisible(v0.date) || 'à la publication';
     $$('[data-version-courante]').forEach(function (e) { e.textContent = v0.version; });
   }
 

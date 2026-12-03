@@ -6,6 +6,11 @@
    Windows / Android, la version retenue, le lien du fichier, sa taille, son
    empreinte.
 
+   UNE VERSION SANS LIEN EST AFFICHÉE « LIEN À VENIR » : on peut donc annoncer la
+   version courante — 4.0.10 aujourd'hui — avant que son fichier soit déposé,
+   sans écrire une adresse qui n'existe pas encore. Le jour du dépôt, on remplit
+   `url`, `taille` et `sha256` : le bouton apparaît, rien d'autre à toucher.
+
    TROIS RÈGLES DE TENUE, à respecter à chaque publication :
      1. une version nouvelle se met EN HAUT de sa liste : c'est la première que
         le visiteur voit, et celle que le bouton « Télécharger » du site sert ;
@@ -35,11 +40,20 @@ window.PHARMACAISSE_VERSIONS = {
      s'affiche quand même, la ligne technique disparaît simplement. */
   android: [
     {
+      version: '4.0.10',
+      date: '',
+      taille: '',
+      sha256: '',
+      note: 'La version courante.',
+      url: '',
+      attendu: 'La taille et le lien de ce fichier seront publiés ici dès sa mise en ligne.'
+    },
+    {
       version: '4.0.5',
       date: '2026-12-02',
       taille: '112 Mo',
       sha256: 'd3cc69563811d317a33b67e7be09f226b12f06715c10cc304b88ab6e6e2adcf8',
-      note: 'La version courante.',
+      note: 'La dernière version publiée — utilisable tout de suite.',
       url: 'https://github.com/kisalu-service/pharmacaisse-telechargements/releases/download/android-4.0.5/PharmaCaisse-POS-Android-4.0.5.apk'
     },
     {

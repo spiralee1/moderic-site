@@ -64,7 +64,10 @@ pages.forEach(f => {
   [...lire(f).matchAll(/href\s*=\s*"([^"]+)"/g)].map(m => m[1])
     .filter(h => !/^(https?:|mailto:|tel:|javascript:|data:)/.test(h)).forEach(h => {
       liens++;
-      const [cible, ancre] = h.split('#');
+      /* une adresse peut porter des paramètres (telecharger.html?plateforme=android) :
+         le fichier à vérifier est celui d'avant le « ? » et le « # ». */
+      const [chemin, ancre] = h.split('#');
+      const cible = chemin.split('?')[0];
       if (cible && !existe(cible)) return ok('lien interne : ' + h + ' (' + f + ')', false, 'page absente');
       if (ancre) {
         const fichier = cible || f;
