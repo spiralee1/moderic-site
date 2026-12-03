@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════════════
-   MODERIC SOFTWARE — le mouvement du site
+   MONTHERIK SOFTWARE — le mouvement du site
    ──────────────────────────────────────────────────────────────────────────────
    Le mouvement sert la lecture, il ne la remplace pas. Tout est écrit en
    transform / opacity / clip-path (jamais de layout), piloté par

@@ -78,7 +78,7 @@ pages.forEach(f => {
   const externes = [...lire(f).matchAll(/(?:src|href)\s*=\s*"(https?:\/\/[^"]+)"/g)].map(m => m[1])
     /* wa.me et mailto sont des LIENS de contact (un clic de l'utilisateur) : ce contrôle
        vérifie qu'on ne CHARGE rien depuis un domaine extérieur. */
-    .filter(u => !/mod-eric\.com|wa\.me/.test(u));
+    .filter(u => !/mod-eric\.com|spiralee1\.github\.io|wa\.me/.test(u));
   ok('aucune ressource extérieure (' + f + ')', externes.length === 0, externes.join(', '));
 });
 ok('la feuille de style ne charge aucune police distante', !/@import|fonts\.googleapis|fonts\.gstatic/.test(css));
@@ -94,7 +94,7 @@ pages.filter(f => f !== '404.html').forEach(f => {
   const html = lire(f);
   ok('titre <title> (' + f + ')', /<title>[^<]{12,}<\/title>/.test(html));
   ok('description (' + f + ')', /name="description" content="[^"]{40,}"/.test(html));
-  ok('canonique (' + f + ')', /rel="canonical" href="https:\/\/mod-eric\.com\//.test(html));
+  ok('canonique (' + f + ')', /rel="canonical" href="https:\/\/spiralee1\.github\.io\/moderic-site\//.test(html));
   ok('image de partage (' + f + ')', /property="og:image"/.test(html));
   ok('viewport mobile (' + f + ')', /name="viewport" content="width=device-width/.test(html));
   ok('langue déclarée (' + f + ')', /<html lang="fr"/.test(html));

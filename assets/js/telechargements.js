@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════════════
-   MODERIC SOFTWARE — les fichiers à télécharger, en un seul endroit
+   MONTHERIK SOFTWARE — les fichiers à télécharger, en un seul endroit
    ──────────────────────────────────────────────────────────────────────────────
    C'EST LE SEUL FICHIER À MODIFIER quand une version paraît. Les pages lisent ce
    tableau et s'affichent en conséquence :
@@ -22,7 +22,7 @@ window.MODERIC_TELECHARGEMENTS = {
   /* ───────────────────────────── STOCKIA ───────────────────────────── */
   stockia: {
     windows: {
-      url: '',              // ex. 'https://mod-eric.com/telechargements/Stockia-Caisse-Setup-3.4.2.exe'
+      url: '',              // ex. 'https://spiralee1.github.io/moderic-site/telechargements/Stockia-Caisse-Setup-3.4.2.exe'
       version: '',          // ex. '3.4.2'
       taille: '',           // ex. '82,1 Mo'
       sha256: '',           // 64 caractères hexadécimaux

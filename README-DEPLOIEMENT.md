@@ -1,4 +1,4 @@
-# ModEric Software — le site officiel
+# Montherik Software — le site officiel
 
 **En ligne : https://spiralee1.github.io/moderic-site/**
 Dépôt `spiralee1/moderic-site` (branche `main`, GitHub Pages).
@@ -14,7 +14,7 @@ Le site institutionnel de l'entreprise. Les logiciels ont leurs propres pages.
 | **Courriel** | `info.elysafly@gmail.com` |
 | **WhatsApp** | `+243 983 009 563` → lien `https://wa.me/243983009563` |
 | **Adresse** | Kinshasa, République démocratique du Congo |
-| **Pied de page** | © ModEric Software |
+| **Pied de page** | © Montherik Software |
 
 Elles apparaissent dans : la barre (bouton), le menu de téléphone, la page contact, les
 mentions légales, le pied de page et les données structurées (JSON-LD).
