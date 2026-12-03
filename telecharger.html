@@ -161,18 +161,6 @@
         <figure><img src="assets/medias/android-ecran-patients.jpg" alt="Les patients de PharmaCaisse POS présentés dans un téléphone : la fidélité par numéro de téléphone, les points et les badges" loading="lazy" width="900" height="1600"></figure>
         <figure><img src="assets/medias/android-ecran-reglages.jpg" alt="Les réglages de PharmaCaisse POS présentés dans un téléphone : la devise et le taux, le mode entraînement, la pharmacie et le comptoir, les bilans et la licence" loading="lazy" width="900" height="1600"></figure>
       </div>
-      <style>
-        /* LES ÉCRANS, COMME SUR UNE FICHE DE MAGASIN D'APPLICATIONS :
-           chaque capture est ENTIÈRE dans un téléphone, posée sur un fond de
-           pharmacie avec son titre — rien de masqué, rien de recomposé. Elles
-           défilent horizontalement, assez larges pour que le texte se lise. */
-        .ecrans-tele { display:flex; gap:clamp(12px,1.6vw,20px); overflow-x:auto;
-          scroll-snap-type:x mandatory; padding:4px 2px 14px; -webkit-overflow-scrolling:touch }
-        .ecrans-tele figure { margin:0; flex:0 0 clamp(250px,31%,352px); scroll-snap-align:start }
-        .ecrans-tele img { display:block; width:100%; height:auto; border-radius:18px;
-          box-shadow:0 18px 40px -22px rgba(10,22,40,.55); background:#EAF2FB }
-        @media (max-width:760px) { .ecrans-tele figure { flex:0 0 76% } }
-      </style>
       <p style="margin:12px 0 0;font-size:12.4px;line-height:1.55;color:var(--texte-doux)">
         Les sept écrans de la version Android 4.0.10, entiers, dans un téléphone et sur un fond
         de pharmacie. Chacun est rendu par les composants de l'application eux-mêmes — les

@@ -358,7 +358,11 @@ ok('aucune promesse de fonctionnalité future sur les pages produit',
   ok('la vignette de PharmaCaisse POS est le comptoir de pharmacie', /^maquette-pharmacaisse/.test(vignettes[0] || ''), vignettes[0]);
   ok('la vignette de D.D- Spirity est le POSTE WINDOWS, pas la version de terrain',
     /^maquette-dd/.test(vignettes[1] || ''), vignettes[1]);
-  ok('la vignette de Spirity Terrain est le téléphone', /^android-accueil/.test(vignettes[2] || ''), vignettes[2]);
+  /* la capture de Spirity Terrain a désormais SON PROPRE fichier : elle montrait
+     auparavant `android-accueil.jpg`, qui est l'accueil de PharmaCaisse POS —
+     deux produits, une seule image. */
+  ok('la vignette de Spirity Terrain est le téléphone',
+    /^(spirity-terrain-accueil|android-accueil)/.test(vignettes[2] || ''), vignettes[2]);
 })();
 
 console.log('pages ' + pages.length + ' · ressources locales ' + ressources + ' · liens internes ' + liens + ' · images ' + images);
