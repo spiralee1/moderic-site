@@ -145,40 +145,32 @@
     <!-- ─── LES CAPTURES ─── -->
     <div style="margin-top:clamp(34px,5vw,58px)" data-monter>
       <h2 class="tele-choix__titre">L'application, en écrans</h2>
-      <div class="tele-captures tele-captures--tel">
-        <figure>
-          <img src="assets/medias/android-accueil.jpg" alt="L'accueil de PharmaCaisse POS sur Android : le total vendu du jour, le capital, le gain net, la péremption proche, les dépenses du jour et l'argent à récupérer" loading="lazy" width="393" height="852">
-          <figcaption>L'accueil — le jour, le capital, le gain net</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/medias/android-caisse.jpg" alt="La caisse de PharmaCaisse POS sur Android : le panier, les modes de vente à la plaquette, le bandeau de suivi de stock et le bouton Encaisser" loading="lazy" width="393" height="852">
-          <figcaption>La caisse — panier et modes de vente</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/medias/android-encaissement.jpg" alt="L'encaissement de PharmaCaisse POS sur Android : le montant à payer, la somme donnée par le patient et la monnaie à rendre" loading="lazy" width="393" height="852">
-          <figcaption>L'encaissement — la monnaie à rendre</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/medias/android-stock.jpg" alt="Le stock de PharmaCaisse POS sur Android : les médicaments du rayon, les quantités, les dates de péremption et les prix" loading="lazy" width="393" height="852">
-          <figcaption>Le stock — quantités et péremption</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/medias/android-patients.jpg" alt="Les patients de PharmaCaisse POS sur Android : la fidélité par numéro de téléphone, les points et les badges" loading="lazy" width="393" height="852">
-          <figcaption>Les patients — fidélité et badges</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/medias/android-histoires.jpg" alt="Les histoires de PharmaCaisse POS sur Android : le total vendu, le gain net cumulé, les dépenses, les achats dépôt et la croissance de janvier à décembre" loading="lazy" width="393" height="852">
-          <figcaption>Les histoires — la mémoire de l'officine</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/medias/android-reglages.jpg" alt="Les réglages de PharmaCaisse POS sur Android : le régime de stock, les devises et les taux, l'imprimante, l'identité de l'officine et le mode entraînement" loading="lazy" width="393" height="852">
-          <figcaption>Les réglages — l'officine et les devises</figcaption>
-        </figure>
+      <div class="ecrans-tele">
+        <figure><img src="assets/medias/android-ecran-accueil.jpg" alt="L'accueil de PharmaCaisse POS présenté dans un téléphone : le total vendu du jour, le capital, le gain net, la péremption proche, les dépenses du jour et l'argent à récupérer" loading="lazy" width="900" height="1600"></figure>
+        <figure><img src="assets/medias/android-ecran-caisse.jpg" alt="La caisse de PharmaCaisse POS présentée dans un téléphone : le panier de trois médicaments, les modes plaquette et boîte, et le bouton Encaisser" loading="lazy" width="900" height="1600"></figure>
+        <figure><img src="assets/medias/android-ecran-encaissement.jpg" alt="L'encaissement de PharmaCaisse POS présenté dans un téléphone : 5 200 FC à payer, 10 000 FC remis et 4 800 FC de monnaie à rendre" loading="lazy" width="900" height="1600"></figure>
+        <figure><img src="assets/medias/android-ecran-stock.jpg" alt="Le stock de PharmaCaisse POS présenté dans un téléphone : les six indicateurs, les catégories colorées et les fiches produit avec quantités, lots et péremption" loading="lazy" width="900" height="1600"></figure>
+        <figure><img src="assets/medias/android-ecran-histoires.jpg" alt="Les histoires de PharmaCaisse POS présentées dans un téléphone : le total vendu, le gain net cumulé, les dépenses et la croissance de janvier à décembre" loading="lazy" width="900" height="1600"></figure>
+        <figure><img src="assets/medias/android-ecran-patients.jpg" alt="Les patients de PharmaCaisse POS présentés dans un téléphone : la fidélité par numéro de téléphone, les points et les badges" loading="lazy" width="900" height="1600"></figure>
+        <figure><img src="assets/medias/android-ecran-reglages.jpg" alt="Les réglages de PharmaCaisse POS présentés dans un téléphone : la devise et le taux, le mode entraînement, la pharmacie et le comptoir, les bilans et la licence" loading="lazy" width="900" height="1600"></figure>
       </div>
+      <style>
+        /* LES ÉCRANS, COMME SUR UNE FICHE DE MAGASIN D'APPLICATIONS :
+           chaque capture est ENTIÈRE dans un téléphone, posée sur un fond de
+           pharmacie avec son titre — rien de masqué, rien de recomposé. Elles
+           défilent horizontalement, assez larges pour que le texte se lise. */
+        .ecrans-tele { display:flex; gap:clamp(12px,1.6vw,20px); overflow-x:auto;
+          scroll-snap-type:x mandatory; padding:4px 2px 14px; -webkit-overflow-scrolling:touch }
+        .ecrans-tele figure { margin:0; flex:0 0 clamp(250px,31%,352px); scroll-snap-align:start }
+        .ecrans-tele img { display:block; width:100%; height:auto; border-radius:18px;
+          box-shadow:0 18px 40px -22px rgba(10,22,40,.55); background:#EAF2FB }
+        @media (max-width:760px) { .ecrans-tele figure { flex:0 0 76% } }
+      </style>
       <p style="margin:12px 0 0;font-size:12.4px;line-height:1.55;color:var(--texte-doux)">
-        Les sept écrans de la version Android 4.0.10, au format d'un téléphone (393 × 852),
-        rendus par les composants de l'application eux-mêmes — les mêmes fichiers que ceux
-        compilés dans l'APK — sur une base de données remplie par ses propres services.
+        Les sept écrans de la version Android 4.0.10, entiers, dans un téléphone et sur un fond
+        de pharmacie. Chacun est rendu par les composants de l'application eux-mêmes — les
+        mêmes fichiers que ceux compilés dans l'APK — sur une base de données remplie par ses
+        propres services.
         L'officine, les produits et les montants sont ceux d'une pharmacie de démonstration :
         sur un poste neuf, le rayon est vide et c'est vous qui le remplissez.
       </p>
