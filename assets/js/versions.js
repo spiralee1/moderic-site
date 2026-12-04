@@ -7,7 +7,7 @@
    empreinte.
 
    UNE VERSION SANS LIEN EST AFFICHÉE « LIEN À VENIR » : on peut donc annoncer la
-   version courante — 4.0.10 aujourd'hui — avant que son fichier soit déposé,
+   version courante — 4.0.12 aujourd'hui — avant que son fichier soit déposé,
    sans écrire une adresse qui n'existe pas encore. Le jour du dépôt, on remplit
    `url`, `taille` et `sha256` : le bouton apparaît, rien d'autre à toucher.
 
@@ -45,15 +45,24 @@ window.PHARMACAISSE_VERSIONS = {
      s'affiche quand même, la ligne technique disparaît simplement. */
   android: [
     {
+      version: '4.0.12',
+      date: '2026-12-04',
+      taille: '61,8 Mo',
+      sha256: 'dbc14006aeffce49552d9d7711b0ebfd43b31b76628f8dd75e660713f95c4ddb',
+      note: 'La version courante.',
+      /* 4.0.12 : on sert le fichier DE LA VERSION NOMMÉE, pas l'adresse
+         « latest » — elle a déjà désigné une autre version par le passé.
+         Le fichier fait 64 811 114 octets (61,8 Mo) et sa somme est celle
+         publiée dans le SHA256SUMS.txt de la Release android-4.0.12. */
+      url: 'https://github.com/kisalu-service/pharmacaisse-telechargements/releases/download/android-4.0.12/PharmaCaisse-POS-Android-4.0.12.apk'
+    },
+    {
       version: '4.0.10',
       date: '2026-12-03',
       taille: '61,8 Mo',
       sha256: '7fff442aab941ddf2cab754f384238a6e88d7c74308e8e62634b3cc937f2b4e6',
-      note: 'La version courante.',
-      /* adresse stable : le dépôt publie une copie toujours à jour sous ce nom.
-         Elle suit la dernière Release publiée, donc rien à changer à la prochaine
-         version — mais on met quand même `version`, `taille` et `sha256` à jour. */
-      url: 'https://github.com/kisalu-service/pharmacaisse-telechargements/releases/latest/download/PharmaCaisse-POS-Android.apk'
+      note: 'Pour réinstaller la version précédente.',
+      url: 'https://github.com/kisalu-service/pharmacaisse-telechargements/releases/download/android-4.0.10/PharmaCaisse-POS-Android-4.0.10.apk'
     },
     {
       version: '4.0.5',
@@ -104,7 +113,7 @@ window.PHARMACAISSE_VERSIONS = {
   windows: []
 
   /* ── UNE VERSION PARAÎT ? ──
-     Android 4.0.10, par exemple — il suffit de la poser en tête de `android` :
+     Android 4.0.12, par exemple — il suffit de la poser en tête de `android` :
 
        { version: '4.0.10', date: '2026-12-10', taille: '112 Mo',
          sha256: '…', note: 'La version courante.',
